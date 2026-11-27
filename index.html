@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PixelPult Lite</title>
+<style>
+:root{--bg:#0f1012;--panel:#17191d;--panel2:#1d2025;--line:#262930;--line2:#30343c;--txt:#e8e9ec;--mut:#8b9099;--on:#f0a020;--pgm:#e0352b;--ok:#1fa463;--r:10px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:14px/1.4 system-ui,"Segoe UI",sans-serif}
+body.out{background:#000;overflow:hidden;cursor:none}
+body.out #ui{display:none}
+#outCv{display:none}
+body.out #outCv{display:block;position:fixed;inset:0;width:100vw;height:100vh;image-rendering:pixelated;object-fit:fill}
+button,select,input{font:inherit;color:inherit}
+.btn{background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:0.45rem 0.8rem;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#4a505b}.btn.on{background:var(--on);border-color:var(--on);color:#1a1206;font-weight:700}
+.btn.sm{padding:0.3rem 0.6rem;font-size:0.85rem}.btn.red.on{background:var(--pgm);border-color:var(--pgm);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+select,input[type=text],input[type=number]{background:#0c0d0f;border:1px solid var(--line2);border-radius:6px;padding:0.3rem 0.45rem}
+input[type=range]{accent-color:var(--on);width:100%}
+#ui{display:grid;grid-template-rows:auto 1fr auto;height:100vh}
+header{display:flex;align-items:center;gap:0.6rem;padding:0.55rem 0.9rem;border-bottom:1px solid var(--line);background:#121316}
+header h1{margin:0;font-size:1.15rem;letter-spacing:.01em}header h1 b{color:var(--on)}header h1 small{color:var(--mut);font-weight:500;font-size:0.75rem;margin-left:0.35rem}
+.stat{font-size:0.78rem;padding:0.18rem 0.55rem;border-radius:99px;border:1px solid var(--line2);color:var(--mut)}
+.stat.ok{color:#8ee6b3;border-color:#1f6a43}.stat.warn{color:#ffcf80;border-color:#7a5413}.stat.bad{color:#ff9a90;border-color:#7a2a24}
+.sp{flex:1}
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0.8rem;padding:0.8rem;min-height:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:0.7rem;min-height:0;display:flex;flex-direction:column;gap:0.6rem}
+.ph{font-weight:700;font-size:0.9rem;display:flex;align-items:center;gap:0.5rem}.ph small{color:var(--mut);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0.4rem}
+.fx{position:relative;height:3.6rem;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);cursor:pointer;display:flex;align-items:flex-end;padding:0.35rem 0.45rem;font-weight:600;font-size:0.85rem;text-align:left}
+.fx .k{position:absolute;top:0.25rem;right:0.4rem;font-size:0.7rem;color:var(--mut);font-weight:500}
+.fx.on{border-color:var(--pgm);box-shadow:inset 0 0 0 2px var(--pgm);background:#2a1716}
+.pals{display:flex;flex-wrap:wrap;gap:0.4rem}
+.pal{flex:1;min-width:5.5rem;height:2.4rem;border-radius:8px;border:2px solid transparent;cursor:pointer;color:#fff;font-weight:700;font-size:0.78rem;text-shadow:0 1px 3px #000}
+.pal.on{border-color:#fff}
+.mon{display:flex;gap:0.6rem;min-height:0;flex:1}
+.mon canvas{width:100%;flex:1;min-height:0;background:#000;border-radius:6px;border:1px solid var(--line2);object-fit:contain;image-rendering:pixelated}
+.tabs{display:flex;gap:0.3rem;flex-wrap:wrap}.tab{background:none;border:1px solid transparent;border-radius:7px;padding:0.3rem 0.65rem;cursor:pointer;color:var(--mut)}
+.tab.on{background:var(--panel2);border-color:var(--line2);color:var(--txt)}
+.pane{display:none;flex-direction:column;gap:0.55rem;overflow-y:auto;overflow-x:hidden;min-height:0;padding-right:0.2rem}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#30343c;border-radius:6px}::-webkit-scrollbar-track{background:transparent}.pane.on{display:flex}
+.row{display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center}
+.hint{color:var(--mut);font-size:0.8rem}.hint code{white-space:nowrap;background:#0c0d0f;padding:0 0.25rem;border-radius:4px}
+.sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:0.45rem 0.9rem}
+.sl label{display:flex;flex-direction:column;gap:0.15rem;font-size:0.82rem}.sl label span.v{color:var(--mut);font-variant-numeric:tabular-nums}
+.pst{display:grid;grid-template-columns:1.6rem minmax(0,1.4fr) minmax(0,1.1fr) auto auto auto auto;gap:0.35rem;align-items:center;padding:0.25rem 0.35rem;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.pst.on{border-color:var(--pgm);box-shadow:inset 0 0 0 1px var(--pgm)}.pst b{text-align:center;color:var(--mut)}.pst.on b{color:#fff}
+footer{display:flex;align-items:center;gap:0.9rem;padding:0.6rem 0.9rem;border-top:1px solid var(--line);background:#121316;flex-wrap:wrap}
+footer .fd{display:flex;flex-direction:column;min-width:9rem;font-size:0.78rem;color:var(--mut)}
+.bpm{font:800 1.6rem/1 system-ui;font-variant-numeric:tabular-nums;min-width:4.2rem;text-align:right}
+.dots{display:flex;gap:0.3rem}.dots i{width:0.75rem;height:0.75rem;border-radius:50%;background:#2a2d33}.dots i.on{background:var(--ok)}.dots i.one{background:var(--on)}
+.bars{height:3rem;width:100%;border-radius:6px;border:1px solid var(--line2);background:#0c0d0f}
+.cf{height:0.5rem;background:#0c0d0f;border-radius:3px;overflow:hidden;flex:1;min-width:5rem}.cf i{display:block;height:100%;width:0}
+kbd{font:600 0.72rem ui-monospace,Consolas,monospace;background:#0c0d0f;border:1px solid var(--line2);border-radius:4px;padding:0 0.3rem}
+</style>
+</head>
+<body>
+<canvas id="outCv"></canvas>
+<div id="ui">
+  <header>
+    <h1>Pixel<b>Pult</b><small>Lite</small></h1>
+    <span id="conn" class="stat">Ausgabe zu</span>
+    <span id="micStat" class="stat">Mikro aus</span>
+    <span class="sp"></span>
+    <button id="outBtn" class="btn">Ausgabe auf die Wand</button>
+    <button id="blackBtn" class="btn red" title="Taste B">Blackout</button>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="ph">Effekte <small id="fxHint">Klick = sofort live · Tasten 1–9, ← →</small><span class="sp"></span><button id="autoBtn" class="btn sm" title="Taste A">Auto-Wechsel</button></div>
+      <div id="fxGrid" class="grid"></div>
+      <div class="ph">Farben <small>Taste C = nächste</small></div>
+      <div id="palRow" class="pals"></div>
+      <div class="ph">Live-Bild <small id="resInfo"></small></div>
+      <div class="mon"><canvas id="prev"></canvas></div>
+    </section>
+
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab on" data-p="pTempo">Tempo &amp; Mikro</button>
+        <button class="tab" data-p="pPfx">Post-Effekte</button>
+        <button class="tab" data-p="pProg">Programme</button>
+        <button class="tab" data-p="pWall">LED-Wand</button>
+        <button class="tab" data-p="pHelp">Tasten</button>
+      </div>
+
+      <div class="pane on" id="pTempo">
+        <div class="row"><label style="display:flex;gap:0.4rem;align-items:center"><input id="micOn" type="checkbox"> Mikro / Line-In an</label>
+          <select id="micDev" style="max-width:16rem"><option value="">Standard-Eingang</option></select>
+          <label style="display:flex;gap:0.4rem;align-items:center"><input id="micBeat" type="checkbox"> Takt vom Mikro übernehmen</label></div>
+        <canvas id="bars" class="bars"></canvas>
+        <div class="row" style="font-size:0.85rem"><span style="color:var(--mut);min-width:6.5rem">Takt im Ton</span><b id="tb" style="min-width:5.5rem">–</b>
+          <span class="dots" id="tdots"><i></i><i></i><i></i><i></i></span><span class="cf"><i id="tcf"></i></span><span id="tcv" style="color:var(--mut);min-width:7rem">–</span></div>
+        <div class="sl">
+          <label>Mikro-Verstärkung <span class="v" id="micGainV"></span><input id="micGain" type="range" min="0.5" max="4" step="0.1"></label>
+          <label>Auto-Wechsel alle <span class="v" id="autoBarsV"></span><input id="autoBars" type="range" min="1" max="32" step="1"></label>
+        </div>
+        <div class="row"><label style="display:flex;gap:0.4rem;align-items:center"><input id="dropOn" type="checkbox"> Bei Drop (Break → Bass kommt zurück): Blitz + nächster Effekt</label></div>
+        <div class="hint">Ohne Mikro gibt <b>TAP</b> (Leertaste) das Tempo vor, <b>SYNC</b> (Taste Y) setzt die „1“. Mit „Takt vom Mikro übernehmen“ folgt die Wand dem erkannten Takt – sicher erkannt wird ab ca. 70 % Sicherheit.</div>
+      </div>
+
+      <div class="pane" id="pPfx">
+        <div class="row"><button id="pfxOff" class="btn sm">Alle aus</button><span id="pfxStat" class="hint"></span></div>
+        <div class="sl">
+          <label>Kaleidoskop <select id="pfxKal"><option value="0">aus</option><option value="4">4 Teile</option><option value="6">6 Teile</option><option value="8">8 Teile</option><option value="12">12 Teile</option></select></label>
+          <label>Spiegeln <select id="pfxMir"><option value="0">aus</option><option value="1">links ↔ rechts</option><option value="2">oben ↕ unten</option><option value="3">beides (4-fach)</option></select></label>
+          <label>Pixel-Look <input id="pfxPix" type="range" min="0" max="1" step="0.05"></label>
+          <label>Nachzieh-Spuren <input id="pfxTrail" type="range" min="0" max="1" step="0.05"></label>
+          <label>RGB-Versatz <input id="pfxRgb" type="range" min="0" max="1" step="0.05"></label>
+          <label>Zoom-Puls im Takt <input id="pfxZoom" type="range" min="0" max="1" step="0.05"></label>
+          <label style="flex-direction:row;align-items:center;gap:0.4rem"><input id="pfxInv" type="checkbox"> Invertieren</label>
+        </div>
+        <div class="hint">Wirken auf alle Effekte und lassen sich kombinieren.</div>
+      </div>
+
+      <div class="pane" id="pProg">
+        <div class="row"><select id="progSel"></select><input id="progName" type="text" maxlength="24" placeholder="Name" style="width:10rem">
+          <button id="progNew" class="btn sm">+ Neu</button><button id="progDel" class="btn sm">Löschen</button></div>
+        <div class="row"><button id="progGo" class="btn">&#9654; Starten</button><button id="progNx" class="btn sm">Nächster Schritt</button>
+          <label style="display:flex;gap:0.35rem;align-items:center;font-size:0.85rem">Farbe wechseln alle <select id="progPe"></select> Takte</label></div>
+        <div id="progStat" class="hint"></div>
+        <div id="progSteps" style="display:flex;flex-direction:column;gap:0.3rem"></div>
+        <div class="row"><button id="progAdd" class="btn sm">+ Schritt</button></div>
+        <div class="hint">Ein Programm spielt Effekte im Takt nacheinander ab (1 Takt = 4 Schläge) und fängt dann von vorn an. Wer selbst einen Effekt drückt, beendet das Programm.</div>
+      </div>
+
+      <div class="pane" id="pWall">
+        <div class="row">Auflösung der Wand <input id="resW" type="number" min="16" max="1920" style="width:5rem"> × <input id="resH" type="number" min="9" max="1920" style="width:5rem"> Pixel
+          <select id="resPre"><option value="">Vorlagen …</option><option>384x192</option><option>512x256</option><option>640x360</option><option>960x540</option><option>1280x720</option><option>1920x1080</option></select></div>
+        <div class="row">Testbild <select id="test"></select> Panel-Größe <input id="panel" type="number" min="8" max="512" style="width:4.5rem"> Pixel</div>
+        <div class="ph" style="margin-top:0.4rem">Farbkorrektur <small>wird gespeichert</small></div>
+        <div class="row"><label style="display:flex;gap:0.4rem;align-items:center"><input id="ccOn" type="checkbox"> an</label><button id="ccReset" class="btn sm">Zurücksetzen</button></div>
+        <div class="sl">
+          <label>Rot <span class="v" id="ccRv"></span><input id="ccR" type="range" min="0.5" max="1" step="0.01"></label>
+          <label>Grün <span class="v" id="ccGv"></span><input id="ccG" type="range" min="0.5" max="1" step="0.01"></label>
+          <label>Blau <span class="v" id="ccBv"></span><input id="ccB" type="range" min="0.5" max="1" step="0.01"></label>
+          <label>Gamma <span class="v" id="ccGammav"></span><input id="ccGamma" type="range" min="0.5" max="2.5" step="0.05"></label>
+          <label>Schwarzwert <span class="v" id="ccBlackv"></span><input id="ccBlack" type="range" min="0" max="0.2" step="0.005"></label>
+          <label>Sättigung <span class="v" id="ccSatv"></span><input id="ccSat" type="range" min="0" max="2" step="0.05"></label>
+        </div>
+        <div class="hint">Die echte Pixelanzahl der Wand eintragen – kleiner = flüssiger. Die Ausgabe öffnet sich automatisch im Vollbild auf dem zweiten Bildschirm (Video-Prozessor/Sending-Card der Wand). Weißabgleich: Testbild „Weiß“ zeigen und die zu starke Farbe herunterregeln.</div>
+      </div>
+
+      <div class="pane" id="pHelp">
+        <div class="hint" style="font-size:0.88rem;line-height:1.9">
+          <kbd>1</kbd>–<kbd>9</kbd> Effekt 1–9 · <kbd>←</kbd> <kbd>→</kbd> Effekt zurück/vor · <kbd>C</kbd> nächste Farbe<br>
+          <kbd>Leertaste</kbd> TAP · <kbd>Y</kbd> SYNC (auf die „1“) · <kbd>+</kbd> <kbd>-</kbd> BPM<br>
+          <kbd>S</kbd> Strobo halten · <kbd>F</kbd> Blitz · <kbd>B</kbd> Blackout · <kbd>A</kbd> Auto-Wechsel<br>
+          <kbd>M</kbd> Mikro an/aus · <kbd>Esc</kbd> Programm stoppen
+        </div>
+        <div class="hint">PixelPult Lite ist die freie Version von PixelPult (privat &amp; nicht-kommerziell nutzbar, siehe LICENSE).</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="fd">Helligkeit <span id="brightV"></span><input id="bright" type="range" min="0" max="1" step="0.01"></div>
+    <div class="fd">Effekt-Tempo <span id="speedV"></span><input id="speed" type="range" min="0.1" max="3" step="0.05"></div>
+    <div class="fd">Überblendung <span id="xfadeV"></span><input id="xfade" type="range" min="0" max="3" step="0.1"></div>
+    <span class="sp"></span>
+    <span class="dots" id="wdots"><i></i><i></i><i></i><i></i></span>
+    <span class="bpm" id="bpmV">128</span><span style="color:var(--mut)">BPM</span>
+    <button id="bpmDn" class="btn sm">−</button><button id="bpmUp" class="btn sm">+</button>
+    <button id="tapBtn" class="btn">TAP</button><button id="syncBtn" class="btn">SYNC</button>
+    <button id="strobeBtn" class="btn" title="gedrückt halten · Taste S">STROBO</button>
+    <button id="flashBtn" class="btn" title="Taste F">BLITZ</button>
+  </footer>
+</div>
+
+<script src="engine.js"></script>
+<script>
+'use strict';
+const IS_OUT = location.hash === '#output';
+const APP = window.ppLite || null;
+const LS = 'pixelpult_lite_v1';
+const TESTS = ['Aus','Testbild','Rot','Grün','Blau','Weiß','Lauflinie','Pixel-Check','Grau 50 %','Schwarz','Graustufen'];
+const PROGS_DEF = [
+  {n:'Warm-up', pe:16, steps:[{f:0,p:-1,b:8},{f:1,p:-1,b:8},{f:13,p:-1,b:8},{f:14,p:-1,b:8}]},
+  {n:'Peak', pe:8, steps:[{f:2,p:-1,b:4},{f:10,p:-1,b:4},{f:12,p:-1,b:4},{f:3,p:-1,b:4},{f:8,p:-1,b:2},{f:6,p:-1,b:2}]},
+  {n:'Welle / Tunnel', pe:8, steps:[{f:0,p:-1,b:4},{f:2,p:-1,b:4}]}];
+const DEF = {fx:0,pal:0,speed:1,bright:1,bpm:128,anchor:Date.now(),xfade:0.5,blackout:false,strobe:false,strobeP:90,flashUntil:0,test:0,
+  resW:384,resH:192,panel:64,panelH:64,event:'PixelPult Lite',dj:'',
+  micOn:false,micId:'',micGain:1.2,micBeat:false,dropOn:false,dropMin:4,auto:false,autoBars:8,
+  pfxKal:0,pfxMir:0,pfxPix:0,pfxTrail:0,pfxRgb:0,pfxZoom:0,pfxInv:false,
+  ccOn:false,ccR:1,ccG:1,ccB:1,ccGamma:1,ccBlack:0,ccSat:1,
+  progs:PROGS_DEF,prog:-1,progStep:0,progAt:0,progPalAt:0};
+const SAVE = ['fx','pal','speed','bright','bpm','xfade','resW','resH','panel','micId','micGain','micBeat','dropOn','autoBars','ccOn','ccR','ccG','ccB','ccGamma','ccBlack','ccSat','progs'];
+function load(){ try{ const j=JSON.parse(localStorage.getItem(LS)||'{}'); return Object.assign({},DEF,j,{anchor:Date.now()}); }catch(e){ return Object.assign({},DEF); } }
+const BC = new BroadcastChannel('pixelpult_lite');
+const $ = id => document.getElementById(id);
+
+/* ================= Ausgabe-Fenster ================= */
+if (IS_OUT){
+  document.body.classList.add('out'); document.title='PixelPult Lite – Ausgabe';
+  let S=load(), au=null, frames=0;
+  const cv=$('outCv'), eng=makeEngine(cv);
+  BC.onmessage=e=>{ const m=e.data; if (m.t==='state') S=m.S; else if (m.t==='au') au=m.au; };
+  BC.postMessage({t:'hello'});
+  (function loop(){ try{ eng.frame(S,au); }catch(e){} frames++; requestAnimationFrame(loop); })();
+  setInterval(()=>{ BC.postMessage({t:'ping',fps:frames}); frames=0; },1000);
+  document.addEventListener('dblclick',()=>{ if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(()=>{}); });
+}
+
+/* ================= Pult ================= */
+else (function(){
+  let S=load(); let saveT=0, outFps=0, outSeen=0, outOpen=false;
+  function set(p){ Object.assign(S,p); BC.postMessage({t:'state',S}); ui(); clearTimeout(saveT); saveT=setTimeout(()=>{ try{ const o={}; SAVE.forEach(k=>o[k]=S[k]); localStorage.setItem(LS,JSON.stringify(o)); }catch(e){} },300); }
+  BC.onmessage=e=>{ const m=e.data; if (m.t==='hello') BC.postMessage({t:'state',S}); else if (m.t==='ping'){ outFps=m.fps; outSeen=Date.now(); } };
+
+  /* --- Effekte & Farben --- */
+  const fxBtns=EFFECTS.map((n,i)=>{ const b=document.createElement('button'); b.className='fx'; b.innerHTML='<span>'+n+'</span>'+(i<9?'<span class="k">'+(i+1)+'</span>':''); b.onclick=()=>pickFx(i); $('fxGrid').appendChild(b); return b; });
+  const palBtns=PALS.map((p,i)=>{ const b=document.createElement('button'); b.className='pal'; b.textContent=p.n; b.style.background='linear-gradient(90deg,'+p.c.join(',')+')'; b.onclick=()=>set({pal:i}); $('palRow').appendChild(b); return b; });
+  function pickFx(i){ lastAuto=null; set({fx:(i+EFFECTS.length)%EFFECTS.length, test:0, prog:-1}); }
+
+  /* --- Tempo --- */
+  let taps=[];
+  function tap(){ const now=Date.now(); if (taps.length && now-taps[taps.length-1]>2000) taps=[]; taps.push(now); if (taps.length>8) taps.shift();
+    if (taps.length>=3){ const iv=(taps[taps.length-1]-taps[0])/(taps.length-1); set({bpm:Math.round(clamp(60000/iv,40,240)*10)/10, anchor:now, micBeat:false}); } }
+  function sync(){ set({anchor:Date.now()}); }
+  function bpmBy(d){ const beats=(Date.now()-S.anchor)/(60000/S.bpm), bpm=clamp(Math.round((S.bpm+d)*10)/10,40,240); set({bpm, anchor:Date.now()-beats*(60000/bpm), micBeat:false}); }
+  const curBeat=()=>Math.floor((Date.now()-S.anchor)/(60000/S.bpm));
+
+  /* --- Auto-Wechsel --- */
+  let lastAuto=null;
+  setInterval(()=>{ if (!S.auto || S.prog>=0) { lastAuto=null; return; } const b=curBeat(), n=Math.max(1,S.autoBars|0)*4, bar=Math.floor(b/n);
+    if (lastAuto===null){ lastAuto=bar; return; } if (bar!==lastAuto){ lastAuto=bar; let i; do{ i=Math.floor(Math.random()*EFFECTS.length); }while(i===S.fx && EFFECTS.length>1); set({fx:i}); } },40);
+
+  /* --- Programme --- */
+  let progEd=0;
+  const progList=()=>Array.isArray(S.progs)?S.progs:[], progClone=()=>JSON.parse(JSON.stringify(progList()));
+  function progApply(i,k,bi){ const p=progList()[i]; if (!p) return; const st=p.steps[k]||{}, o={progStep:k,progAt:bi};
+    if (st.f>=0 && st.f<EFFECTS.length) o.fx=st.f; if (st.p===-2) o.pal=((S.pal|0)+1)%PALS.length; else if (st.p>=0 && st.p<PALS.length) o.pal=st.p; set(o); }
+  function progStart(i){ const p=progList()[i]; if (!p||!(p.steps||[]).length) return; const b=curBeat(), b0=b-(((b%4)+4)%4); progEd=i; set({prog:i,auto:false,progPalAt:b0}); progApply(i,0,b0); progRender(); }
+  function progStop(){ if (S.prog>=0) set({prog:-1}); progRender(); }
+  function progNext(){ if (!(S.prog>=0)) return; const p=progList()[S.prog]; if (p) progApply(S.prog,((S.progStep|0)+1)%p.steps.length,curBeat()); }
+  setInterval(()=>{ if (!(S.prog>=0)) return; const p=progList()[S.prog]; if (!p||!(p.steps||[]).length){ set({prog:-1}); return; }
+    const b=curBeat(), at=S.progAt|0; if (b<at-1){ const b0=b-(((b%4)+4)%4); set({progAt:b0,progPalAt:b0}); return; }
+    const k=Math.min(S.progStep|0,p.steps.length-1), len=Math.max(1,p.steps[k].b|0)*4;
+    if (b-at>=len) progApply(S.prog,(k+1)%p.steps.length,b-at>=len*2?b-(((b%4)+4)%4):at+len);
+    const pe=(p.pe|0)*4, pa=S.progPalAt|0; if (pe>0 && b-pa>=pe) set({pal:((S.pal|0)+1)%PALS.length,progPalAt:b-pa>=pe*2?b:pa+pe}); },40);
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $('progPe').innerHTML='<option value="0">–</option>'+[1,2,4,8,16,32].map(n=>'<option value="'+n+'">'+n+'</option>').join('');
+  function progRender(){
+    const L=progList(); if (progEd>=L.length) progEd=Math.max(0,L.length-1);
+    $('progSel').innerHTML=L.length?L.map((p,i)=>'<option value="'+i+'">'+(i+1)+' · '+esc(p.n)+'</option>').join(''):'<option value="0">– keins –</option>'; $('progSel').value=String(progEd);
+    const p=L[progEd]; $('progName').value=p?p.n:''; $('progPe').value=p?String(p.pe|0):'0';
+    $('progNew').disabled=L.length>=8; $('progDel').disabled=!p; $('progAdd').disabled=!p; $('progGo').disabled=!p;
+    const fxo='<option value="-1">– Effekt bleibt –</option>'+EFFECTS.map((n,i)=>'<option value="'+i+'">'+(i+1)+' · '+n+'</option>').join('');
+    const pao='<option value="-1">Farbe bleibt</option><option value="-2">nächste Farbe</option>'+PALS.map((x,i)=>'<option value="'+i+'">'+x.n+'</option>').join('');
+    const bo=[1,2,4,8,16,32].map(n=>'<option value="'+n+'">'+n+' Takt'+(n>1?'e':'')+'</option>').join('');
+    const box=$('progSteps'); box.innerHTML='';
+    (p?p.steps:[]).forEach((st,k)=>{ const r=document.createElement('div'); r.className='pst'; r.dataset.k=k;
+      r.innerHTML='<b>'+(k+1)+'</b><select class="f">'+fxo+'</select><select class="p">'+pao+'</select><select class="b">'+bo+'</select><button class="btn sm up">↑</button><button class="btn sm dn">↓</button><button class="btn sm del">✕</button>';
+      r.querySelector('.f').value=String(st.f); r.querySelector('.p').value=String(st.p); r.querySelector('.b').value=String(st.b);
+      const upd=fn=>{ const L2=progClone(); fn(L2[progEd].steps); set({progs:L2}); progRender(); };
+      r.querySelector('.f').onchange=e=>upd(x=>x[k].f=+e.target.value); r.querySelector('.p').onchange=e=>upd(x=>x[k].p=+e.target.value); r.querySelector('.b').onchange=e=>upd(x=>x[k].b=+e.target.value);
+      r.querySelector('.up').onclick=()=>{ if (k>0) upd(x=>x.splice(k-1,0,x.splice(k,1)[0])); };
+      r.querySelector('.dn').onclick=()=>{ if (k<p.steps.length-1) upd(x=>x.splice(k+1,0,x.splice(k,1)[0])); };
+      r.querySelector('.del').onclick=()=>{ if (p.steps.length>1) upd(x=>x.splice(k,1)); };
+      box.appendChild(r); });
+    progLive(); }
+  function progLive(){ const L=progList(), p=S.prog>=0?L[S.prog]:null, mine=!!p&&S.prog===progEd;
+    $('progGo').innerHTML=mine?'&#9632; Stoppen':'&#9654; Starten'; $('progGo').classList.toggle('on',mine); $('progNx').disabled=!p;
+    let t='Kein Programm läuft.'; if (p){ const k=Math.min(S.progStep|0,p.steps.length-1), left=Math.max(1,Math.ceil(((p.steps[k].b|0)*4-(curBeat()-(S.progAt|0)))/4)); t='Läuft: „'+p.n+'“ · Schritt '+(k+1)+'/'+p.steps.length+' · noch '+left+' Takt'+(left>1?'e':''); }
+    $('progStat').textContent=t; [...$('progSteps').children].forEach(r=>r.classList.toggle('on',mine && +r.dataset.k===(S.progStep|0))); }
+  $('progSel').onchange=e=>{ progEd=+e.target.value||0; progRender(); };
+  $('progName').oninput=e=>{ const L=progClone(); if (!L[progEd]) return; L[progEd].n=e.target.value.slice(0,24).trim()||('Programm '+(progEd+1)); set({progs:L}); const op=$('progSel').options[progEd]; if (op) op.textContent=(progEd+1)+' · '+L[progEd].n; };
+  $('progPe').onchange=e=>{ const L=progClone(); if (!L[progEd]) return; L[progEd].pe=+e.target.value; set({progs:L}); };
+  $('progNew').onclick=()=>{ const L=progClone(); if (L.length>=8) return; L.push({n:'Programm '+(L.length+1),pe:0,steps:[{f:S.fx|0,p:-1,b:4}]}); set({progs:L}); progEd=L.length-1; progRender(); };
+  $('progDel').onclick=()=>{ const L=progClone(); if (!L[progEd]||!confirm('Programm „'+L[progEd].n+'“ löschen?')) return; let pr=S.prog; if (pr===progEd) pr=-1; else if (pr>progEd) pr--; L.splice(progEd,1); set({progs:L,prog:pr}); progRender(); };
+  $('progAdd').onclick=()=>{ const L=progClone(); if (!L[progEd]) return; L[progEd].steps.push({f:S.fx|0,p:-1,b:4}); set({progs:L}); progRender(); };
+  $('progGo').onclick=()=>{ if (S.prog===progEd) progStop(); else progStart(progEd); };
+  $('progNx').onclick=progNext;
+  setInterval(()=>{ if ($('pProg').classList.contains('on')) progLive(); },250);
+
+  /* --- Mikro & Takt --- */
+  const MIC=makeMic(()=>S); let au=null, beatInfo=null, lastBeatAt=0, lastDrop=0, phaseVotes=0, phaseLast=0, micPerm=false;
+  async function listMics(){ const sel=$('micDev');
+    try{ if (!micPerm){ const st=await navigator.mediaDevices.getUserMedia({audio:true}); st.getTracks().forEach(t=>t.stop()); micPerm=true; }
+      const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput' && d.deviceId!=='default' && d.deviceId!=='communications');
+      sel.innerHTML='<option value="">Standard-Eingang</option>'+ds.map((d,i)=>'<option value="'+esc(d.deviceId)+'">'+esc(d.label||('Eingang '+(i+1)))+'</option>').join(''); sel.value=S.micId||''; }catch(e){} }
+  function applyBeat(bt){
+    if (!bt) return; beatInfo=bt;
+    if (bt.drop && bt.drop!==lastDrop){ const fresh=Date.now()-bt.drop<4000; lastDrop=bt.drop; if (fresh && S.micOn && S.dropOn){ set({flashUntil:Date.now()+300}); if (!(S.prog>=0)) set({fx:(S.fx+1)%EFFECTS.length}); } }
+    if (!S.micBeat || !S.micOn || bt.at===lastBeatAt) return; lastBeatAt=bt.at;
+    if (!bt.bpm || bt.hold || bt.conf<0.1 || !bt.anchor) return;
+    const now=Date.now(), patch={}; let anchor=S.anchor, bpm=S.bpm;
+    if (Math.abs(bt.bpm-bpm)>0.25){ const beats=(now-anchor)/(60000/bpm); bpm=clamp(bt.bpm,40,240); anchor=now-beats*(60000/bpm); patch.bpm=Math.round(bpm*10)/10; patch.anchor=anchor; }
+    const P=60000/bpm; let d=((bt.anchor-anchor)/P)%1; if (d<0) d+=1; if (d>0.5) d-=1; const ms=d*P;
+    if (Math.abs(ms)>P*0.2){ phaseVotes=(Math.sign(ms)===Math.sign(phaseLast)&&Math.abs(ms-phaseLast)<P*0.12)?phaseVotes+1:1; phaseLast=ms; if (phaseVotes>=3){ patch.anchor=anchor+ms; phaseVotes=0; } }
+    else { phaseVotes=0; if (Math.abs(ms)>10) patch.anchor=anchor+ms*0.5; }
+    if (Object.keys(patch).length) set(patch);
+  }
+  $('micOn').onchange=e=>{ set({micOn:e.target.checked}); if (e.target.checked) listMics(); };
+  $('micBeat').onchange=e=>{ set(e.target.checked?{micBeat:true,micOn:true}:{micBeat:false}); if (e.target.checked) listMics(); };
+  $('micDev').onchange=e=>set({micId:e.target.value});
+  $('dropOn').onchange=e=>set({dropOn:e.target.checked});
+
+  /* --- Regler --- */
+  const rng=(id,fmt,extra)=>{ $(id).oninput=e=>set(Object.assign({[id]:+e.target.value},extra||{})); return fmt; };
+  const FMT={bright:v=>Math.round(v*100)+' %',speed:v=>v.toFixed(2).replace('.',',')+'×',xfade:v=>v?v.toFixed(1).replace('.',',')+' s':'hart',micGain:v=>v.toFixed(1).replace('.',',')+'×',autoBars:v=>v+' Takt'+(v>1?'e':''),
+    ccR:v=>Math.round(v*100)+' %',ccG:v=>Math.round(v*100)+' %',ccB:v=>Math.round(v*100)+' %',ccGamma:v=>v.toFixed(2).replace('.',','),ccBlack:v=>(Math.round(v*1000)/10).toString().replace('.',',')+' %',ccSat:v=>v.toFixed(2).replace('.',',')};
+  ['bright','speed','xfade','micGain','autoBars'].forEach(k=>rng(k));
+  ['ccR','ccG','ccB','ccGamma','ccBlack','ccSat'].forEach(k=>rng(k,null,{ccOn:true}));
+  ['pfxPix','pfxTrail','pfxRgb','pfxZoom'].forEach(k=>rng(k));
+  $('pfxKal').onchange=e=>set({pfxKal:+e.target.value}); $('pfxMir').onchange=e=>set({pfxMir:+e.target.value}); $('pfxInv').onchange=e=>set({pfxInv:e.target.checked});
+  $('pfxOff').onclick=()=>set({pfxKal:0,pfxMir:0,pfxPix:0,pfxTrail:0,pfxRgb:0,pfxZoom:0,pfxInv:false});
+  $('ccOn').onchange=e=>set({ccOn:e.target.checked}); $('ccReset').onclick=()=>set({ccR:1,ccG:1,ccB:1,ccGamma:1,ccBlack:0,ccSat:1});
+  $('test').innerHTML=TESTS.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join(''); $('test').onchange=e=>set({test:+e.target.value});
+  $('resW').onchange=e=>set({resW:clamp(+e.target.value||384,16,1920)}); $('resH').onchange=e=>set({resH:clamp(+e.target.value||192,9,1920)});
+  $('resPre').onchange=e=>{ const m=/(\d+)x(\d+)/.exec(e.target.value); if (m) set({resW:+m[1],resH:+m[2]}); e.target.value=''; };
+  $('panel').onchange=e=>{ const v=clamp(+e.target.value||64,8,512); set({panel:v,panelH:v}); };
+
+  /* --- Knöpfe & Tasten --- */
+  $('tapBtn').onclick=tap; $('syncBtn').onclick=sync; $('bpmDn').onclick=()=>bpmBy(-1); $('bpmUp').onclick=()=>bpmBy(1);
+  $('blackBtn').onclick=()=>set({blackout:!S.blackout}); $('autoBtn').onclick=()=>set({auto:!S.auto,prog:S.auto?S.prog:-1});
+  $('flashBtn').onclick=()=>set({flashUntil:Date.now()+300});
+  const sb=$('strobeBtn'); sb.onpointerdown=()=>set({strobe:true}); const sOff=()=>{ if (S.strobe) set({strobe:false}); }; sb.onpointerup=sOff; sb.onpointerleave=sOff;
+  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t)); document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===t.dataset.p)); });
+  $('outBtn').onclick=()=>{ if (!APP){ window.open(location.pathname+'#output','pplite_out','width=960,height=540'); return; } (outOpen||Date.now()-outSeen<2500)?APP.closeOutput():APP.openOutput(); };
+  if (APP) APP.onOutState(on=>{ outOpen=on; ui(); });
+  document.addEventListener('keydown',e=>{
+    if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+    const k=e.key;
+    if (k>='1'&&k<='9'){ pickFx(+k-1); }
+    else if (k==='ArrowRight') pickFx(S.fx+1); else if (k==='ArrowLeft') pickFx(S.fx-1);
+    else if (k===' '){ e.preventDefault(); tap(); } else if (k==='y'||k==='Y') sync();
+    else if (k==='+') bpmBy(1); else if (k==='-') bpmBy(-1);
+    else if (k==='c'||k==='C') set({pal:(S.pal+1)%PALS.length});
+    else if (k==='b'||k==='B') set({blackout:!S.blackout});
+    else if (k==='a'||k==='A') set({auto:!S.auto,prog:S.auto?S.prog:-1});
+    else if (k==='f'||k==='F') set({flashUntil:Date.now()+300});
+    else if ((k==='s'||k==='S') && !e.repeat) set({strobe:true});
+    else if (k==='m'||k==='M'){ set({micOn:!S.micOn}); if (S.micOn) listMics(); }
+    else if (k==='Escape') progStop();
+    else return; e.preventDefault(); });
+  document.addEventListener('keyup',e=>{ if ((e.key==='s'||e.key==='S') && S.strobe) set({strobe:false}); });
+
+  /* --- Anzeige --- */
+  function ui(){
+    fxBtns.forEach((b,i)=>b.classList.toggle('on',i===S.fx)); palBtns.forEach((b,i)=>b.classList.toggle('on',i===S.pal));
+    $('blackBtn').classList.toggle('on',!!S.blackout); $('autoBtn').classList.toggle('on',!!S.auto); $('strobeBtn').classList.toggle('on',!!S.strobe);
+    $('fxHint').textContent=S.prog>=0&&progList()[S.prog]?'▶ Programm „'+progList()[S.prog].n+'“ läuft · Esc stoppt':'Klick = sofort live · Tasten 1–9, ← →';
+    for (const k of ['bright','speed','xfade','micGain','autoBars','ccR','ccG','ccB','ccGamma','ccBlack','ccSat']){ const el=$(k); if (document.activeElement!==el) el.value=S[k]; const v=$(k+'V')||$(k+'v'); if (v) v.textContent=FMT[k](+S[k]); }
+    for (const k of ['pfxPix','pfxTrail','pfxRgb','pfxZoom']){ const el=$(k); if (document.activeElement!==el) el.value=+S[k]||0; }
+    $('pfxKal').value=String(S.pfxKal|0); $('pfxMir').value=String(S.pfxMir|0); $('pfxInv').checked=!!S.pfxInv; $('ccOn').checked=!!S.ccOn;
+    const PN={pfxKal:'Kaleidoskop',pfxMir:'Spiegeln',pfxPix:'Pixel-Look',pfxTrail:'Spuren',pfxRgb:'RGB-Versatz',pfxZoom:'Zoom-Puls',pfxInv:'Invertieren'};
+    const on=Object.keys(PN).filter(k=>S[k]&&+S[k]!==0).map(k=>PN[k]); $('pfxStat').textContent=on.length?'Aktiv: '+on.join(', '):'Keine Post-Effekte aktiv.';
+    $('micOn').checked=!!S.micOn; $('micBeat').checked=!!S.micBeat; $('dropOn').checked=!!S.dropOn;
+    $('bpmV').textContent=String(S.bpm).replace('.',','); $('test').value=String(S.test|0);
+    if (document.activeElement!==$('resW')) $('resW').value=S.resW; if (document.activeElement!==$('resH')) $('resH').value=S.resH; if (document.activeElement!==$('panel')) $('panel').value=S.panel;
+    $('resInfo').textContent=S.resW+' × '+S.resH+' Pixel'; $('outBtn').textContent=(outOpen||Date.now()-outSeen<2500)?'Ausgabe schließen':'Ausgabe auf die Wand';
+  }
+
+  /* --- Hauptschleife: Vorschau, Audio, Anzeigen --- */
+  const prev=$('prev'), peng=makeEngine(prev), bars=$('bars');
+  (function loop(){
+    MIC.apply(); au=S.micOn?MIC.read():null; if (MIC.AU.beat) applyBeat(MIC.AU.beat);
+    if (au) BC.postMessage({t:'au',au:{bands:Array.from(au.bands),level:au.level}});
+    try{ peng.frame(S,au); }catch(e){}
+    const g=bars.getContext('2d'), r=bars.getBoundingClientRect(), w=Math.max(20,Math.round(r.width)), h=Math.max(20,Math.round(r.height)); if (bars.width!==w||bars.height!==h){ bars.width=w; bars.height=h; }
+    g.fillStyle='#0c0d0f'; g.fillRect(0,0,w,h);
+    if (au){ const n=au.bands.length, bw=w/n; for (let i=0;i<n;i++){ const v=au.bands[i]; g.fillStyle=v>0.85?'#e0352b':v>0.65?'#f0a020':'#1fa463'; g.fillRect(i*bw+1,h-v*h,Math.max(1,bw-2),v*h); } }
+    else { g.fillStyle='#6a6f78'; g.font='600 12px system-ui'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(S.micOn?(MIC.AU.err?'Mikro-Fehler: '+MIC.AU.err:'kein Signal'):'Mikro ist aus (Taste M)',w/2,h/2); }
+    const bt=S.micOn&&beatInfo&&beatInfo.bpm?beatInfo:null, cf=bt?Math.round(Math.min(1,(bt.conf||0)/0.6)*100):0;
+    $('tb').textContent=!S.micOn?'Mikro aus':bt?String(bt.bpm).replace('.',',')+' BPM':'sucht …';
+    $('tcf').style.width=cf+'%'; $('tcf').style.background=cf>=70?'#1fa463':cf>=40?'#f0a020':'#e0352b'; $('tcv').textContent=bt?(bt.hold?'Pause/Break':'Sicherheit '+cf+' %'):'–';
+    const tph=bt&&bt.anchor&&!bt.hold?((Math.floor((Date.now()-bt.anchor)/(60000/bt.bpm))%4)+4)%4:-1;
+    $('tdots').querySelectorAll('i').forEach((x,i)=>x.className=i===tph?(i===0?'on one':'on'):'');
+    const wph=((curBeat()%4)+4)%4; $('wdots').querySelectorAll('i').forEach((x,i)=>x.className=i===wph?(i===0?'on one':'on'):'');
+    requestAnimationFrame(loop);
+  })();
+  setInterval(()=>{ const ok=Date.now()-outSeen<2500; $('conn').textContent=ok?'Ausgabe '+outFps+' fps':'Ausgabe zu'; $('conn').className='stat '+(!ok?'':outFps>=45?'ok':'warn'); $('outBtn').textContent=(outOpen||ok)?'Ausgabe schließen':'Ausgabe auf die Wand';
+    $('micStat').textContent=S.micOn?(MIC.AU.err?'Mikro-Fehler':'Mikro an'+(S.micBeat?' · Takt':'')):'Mikro aus'; $('micStat').className='stat '+(S.micOn?(MIC.AU.err?'bad':'ok'):''); },500);
+  if (S.micOn) listMics();
+  progRender(); ui(); BC.postMessage({t:'state',S});
+})();
+</script>
+</body>
+</html>

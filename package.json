@@ -1,0 +1,41 @@
+{
+  "name": "pixelpult-lite",
+  "productName": "PixelPult Lite",
+  "version": "1.0.0",
+  "description": "LED-Wand-Effekte im Takt der Musik – freie Version von PixelPult",
+  "main": "main.js",
+  "author": "Jonathan Reinhardt",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "45.2.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "de.pixelpult.lite",
+    "productName": "PixelPult Lite",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "engine.js",
+      "icon.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "icon.png",
+      "target": "portable"
+    },
+    "portable": {
+      "artifactName": "PixelPult-Lite-${version}.exe"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VIDIVERSE/pixelpult.git"
+  },
+  "homepage": "https://github.com/VIDIVERSE/pixelpult"
+}
