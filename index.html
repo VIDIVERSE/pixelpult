@@ -54,6 +54,35 @@ footer .fd{display:flex;flex-direction:column;min-width:9rem;font-size:0.78rem;c
 .bars{height:3rem;width:100%;border-radius:6px;border:1px solid var(--line2);background:#0c0d0f}
 .cf{height:0.5rem;background:#0c0d0f;border-radius:3px;overflow:hidden;flex:1;min-width:5rem}.cf i{display:block;height:100%;width:0}
 kbd{font:600 0.72rem ui-monospace,Consolas,monospace;background:#0c0d0f;border:1px solid var(--line2);border-radius:4px;padding:0 0.3rem}
+/* 1.1 Design „Bildmischer“ */
+:root{--bg:#14171b;--panel:#1b1f24;--panel2:#262b31;--line:#2a2f36;--line2:#383e46;--txt:#e8eaed;--mut:#9aa1aa;--on:#f4a62a;--pgm:#e8382d;--ok:#1fae66;--r:8px;
+  --ui:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI",system-ui,sans-serif;--disp:"Segoe UI Variable Display","Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+  --key:linear-gradient(180deg,#2b3037,#23272d);--keyHi:linear-gradient(180deg,#323840,#292e35)}
+html,body{font-family:var(--ui);background:radial-gradient(120% 80% at 50% -10%,#1a1e23,var(--bg) 60%) fixed}
+header,footer{background:#101317;border-color:#232830}
+header h1{font:650 1.15rem/1 var(--disp);letter-spacing:-0.01em}
+.panel{background:linear-gradient(180deg,#1e2228,#1a1e23);box-shadow:inset 0 1px 0 #ffffff08,0 1px 2px #0006}
+.ph{font:650 0.86rem/1.1 var(--ui);color:#c9ced5}
+.btn,.fx,.pst{background:var(--key);border:1px solid #353b43;border-bottom-color:#1a1d22;border-radius:6px;box-shadow:inset 0 1px 0 #ffffff0d,0 1px 0 #00000080;font-weight:550;transition:background .08s,border-color .08s}
+.btn:hover,.fx:hover{background:var(--keyHi);border-color:#454c56}
+.btn:active,.fx:active{transform:translateY(1px);box-shadow:inset 0 1px 2px #0008}
+.btn:focus-visible,.fx:focus-visible,.tab:focus-visible,.pal:focus-visible{outline:2px solid #4c95ff;outline-offset:2px}
+.btn.on{background:linear-gradient(180deg,#ffbb45,#f0a020);border-color:#ffc766;border-bottom-color:#b87507;color:#1d1305;box-shadow:0 0 14px #f4a62a40,inset 0 1px 0 #fff6}
+.btn.red.on,.fx.on{background:linear-gradient(180deg,#f2483d,#d42e24);border-color:#ff6d63;border-bottom-color:#8f1a13;color:#fff;box-shadow:0 0 16px #e8382d4d,inset 0 1px 0 #ffffff40}
+.fx{font-weight:600}.fx.on .k{color:#ffd3cf}.fx .k{font-family:"Cascadia Mono",Consolas,monospace}
+.pal{border-radius:6px;box-shadow:inset 0 0 0 1px #ffffff1a}.pal.on{border-color:#fff;box-shadow:0 0 14px #ffffff30}
+.mon{position:relative;padding-top:8px}
+.mon canvas{border:0;border-radius:4px;box-shadow:0 0 0 1px #2c3138,0 8px 24px #0008}
+.mon::before{content:"LIVE";position:absolute;left:0;top:8px;z-index:1;font:750 0.66rem/1 var(--ui);letter-spacing:0.12em;padding:0.32rem 0.55rem;background:var(--pgm);color:#fff;border-radius:4px 0 4px 0}
+.mon::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:2px;background:var(--pgm);box-shadow:0 0 10px var(--pgm)}
+.tabs{background:#121519;border:1px solid var(--line);border-radius:8px;padding:3px;gap:3px}
+.tab{border-radius:5px;font-weight:600}.tab.on{background:var(--key);border-color:transparent;box-shadow:inset 0 1px 0 #ffffff12,0 1px 2px #0008,inset 0 -2px 0 var(--on)}
+select,input[type=text],input[type=number]{background:#111418;border-color:#343a42;box-shadow:inset 0 1px 2px #0006}
+select:focus,input:focus{outline:none;border-color:#4c95ff;box-shadow:0 0 0 3px #4c95ff2e}
+.bpm{font:650 1.75rem/1 var(--disp);letter-spacing:-0.02em}
+.dots i{border-radius:2px}.dots i.on{box-shadow:0 0 8px #1fae6690}.dots i.one{box-shadow:0 0 8px #f4a62a90}
+kbd,.hint code{font-family:"Cascadia Mono",Consolas,monospace}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
