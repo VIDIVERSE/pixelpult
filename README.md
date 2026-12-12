@@ -2,8 +2,8 @@
 
 **LED-Wand-Effekte im Takt der Musik – für Partys, Vereinsfeste, Proberaum und Wohnzimmer.**
 
-PixelPult Lite ist die freie Version von PixelPult, einem Programm zum Live-Steuern von LED-Wänden.
-Es läuft unter Windows, zeigt die Effekte im Vollbild auf dem zweiten Bildschirm (also auf der LED-Wand bzw. ihrem Video-Prozessor) und folgt auf Wunsch dem Takt der Musik über ein Mikrofon oder den Line-In.
+PixelPult Lite ist die freie Version von PixelPult – die einfache Art, eine LED-Wand anzusteuern.
+Ein Bildschirm, ein Klick auf **„Auf die Wand“**, dann nur noch Effekt und Farbe wählen. Läuft unter Windows ohne Installation, zeigt das Bild im Vollbild auf dem zweiten Bildschirm (LED-Wand bzw. Video-Prozessor) und folgt auf Wunsch dem Takt der Musik.
 
 ![PixelPult Lite](docs/screenshot.png)
 
@@ -18,12 +18,13 @@ Es läuft unter Windows, zeigt die Effekte im Vollbild auf dem zweiten Bildschir
 - **Auto-Wechsel** alle X Takte, **Strobo**, **Blitz**, **Blackout**
 - **LED-Wand-Werkzeuge**: frei einstellbare Auflösung, Testbilder (Raster, Lauflinie, Pixel-Check, Graustufen …), **Farbkorrektur** (Weißabgleich, Gamma, Schwarzwert, Sättigung)
 
-## Benutzen
+## In drei Schritten auf die Wand
 
-1. [Neueste Version herunterladen](../../releases/latest) (`PixelPult-Lite-x.y.z.exe`) und starten – keine Installation nötig.
-2. Die LED-Wand (bzw. den Video-Prozessor) als **zweiten Bildschirm** an den PC hängen.
-3. In PixelPult Lite auf **„Ausgabe auf die Wand“** klicken – die Ausgabe geht im Vollbild auf den zweiten Bildschirm. Ohne zweiten Bildschirm öffnet sich ein normales Fenster zum Ausprobieren.
-4. Unter **LED-Wand** die echte Pixelanzahl der Wand eintragen (z. B. 384 × 192).
+1. [Neueste Version herunterladen](../../releases/latest) (`PixelPult-Lite-x.y.z.exe`) und starten – keine Installation nötig. Die LED-Wand (bzw. den Video-Prozessor) als **zweiten Bildschirm** an den PC hängen.
+2. Unter **Einstellungen → LED-Wand** die echte Pixelanzahl der Wand eintragen (z. B. 384 × 192).
+3. **„Auf die Wand“** klicken – das Bild geht im Vollbild auf den zweiten Bildschirm. Ohne zweiten Bildschirm öffnet sich ein Fenster zum Ausprobieren.
+
+Auf dem Hauptbildschirm liegt nur, was man live braucht: Vorschau, Effekte, Farben, Helligkeit, Tempo, Blitz, Strobo und Blackout. Takterkennung, Post-Effekte, Programme, Testbilder und Farbkorrektur stehen unter **Einstellungen** (Taste `E`).
 
 ### Tasten
 
@@ -37,9 +38,10 @@ Es läuft unter Windows, zeigt die Effekte im Vollbild auf dem zweiten Bildschir
 | `S` (halten) | Strobo |
 | `F` | Blitz |
 | `B` | Blackout |
-| `A` | Auto-Wechsel |
-| `M` | Mikro an/aus |
-| `Esc` | Programm stoppen |
+| `A` | Effekte automatisch wechseln |
+| `M` | Eingang (Mikro/Line-In) an/aus |
+| `E` | Einstellungen öffnen/schließen |
+| `Esc` | Einstellungen schließen bzw. Programm stoppen |
 
 ## Selbst bauen
 
