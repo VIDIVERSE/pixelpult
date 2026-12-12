@@ -136,6 +136,7 @@ body.set #scrim{opacity:1;pointer-events:auto}body.set #drawer{transform:none}
     <div class="brand"><b>PixelPult</b><span>Lite</span></div>
     <span id="conn" class="stat">Wand nicht verbunden</span>
     <span id="micStat" class="stat">Eingang aus</span>
+    <span id="wmStat" class="stat warn" style="display:none" title="PixelPult Lite läuft seit über 5 Stunden am Stück – deshalb zeigt die Wand unten rechts ein kleines PixelPult-Logo. Ein Neustart des Programms setzt die Zeit zurück.">Logo auf der Wand (über 5 Std. in Betrieb)</span>
     <span class="sp"></span>
     <button id="setBtn" class="btn ghost" title="Einstellungen (Taste E)">Einstellungen</button>
     <button id="outBtn" class="btn primary">Auf die Wand</button>
@@ -277,6 +278,7 @@ body.set #scrim{opacity:1;pointer-events:auto}body.set #drawer{transform:none}
       </div>
       <div class="hint">Auf dem Wand-Bildschirm schaltet ein Doppelklick zwischen Fenster und Vollbild um.</div>
       <div class="hint">PixelPult Lite ist die freie Version von PixelPult – kostenlos für private und nicht-kommerzielle Nutzung (PolyForm Noncommercial, siehe LICENSE).</div>
+      <div class="hint"><b>Hinweis:</b> Läuft PixelPult Lite länger als 5 Stunden am Stück, zeigt die Wand unten rechts ein kleines PixelPult-Logo. Für Partys und Proben reicht das locker; ein Neustart des Programms setzt die Zeit zurück. Die Vollversion von PixelPult hat kein Logo.</div>
     </div>
   </div>
 </aside>
@@ -498,6 +500,8 @@ else (function(){
     const wph=((curBeat()%4)+4)%4; $('wdots').querySelectorAll('i').forEach((x,i)=>x.className=i===wph?(i===0?'on one':'on'):'');
     requestAnimationFrame(loop);
   })();
+  const T0=Date.now(), WM_MS=5*3600*1000;
+  setInterval(()=>{ const wm=Date.now()-T0>WM_MS; if (wm!==!!S.wm) set({wm}); $('wmStat').style.display=wm?'':'none'; },5000);
   setInterval(()=>{ const ok=Date.now()-outSeen<2500; $('conn').textContent=ok?'Wand verbunden · '+outFps+' fps':'Wand nicht verbunden'; $('conn').className='stat '+(!ok?'':outFps>=45?'ok':'warn'); $('outBtn').textContent=(outOpen||ok)?'Wand-Fenster schließen':'Auf die Wand';
     $('outBtn').classList.toggle('primary',!(outOpen||ok)); $('liveTag').textContent=ok?'LIVE':'VORSCHAU'; $('liveTag').classList.toggle('live',ok);
     $('micStat').textContent=S.micOn?(MIC.AU.err?'Eingang: Fehler':'Eingang an'+(S.micBeat?' · Takt aus dem Ton':'')):'Eingang aus'; $('micStat').className='stat '+(S.micOn?(MIC.AU.err?'bad':'ok'):''); },500);

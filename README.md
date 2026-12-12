@@ -55,6 +55,10 @@ npm run dist       # baut dist/PixelPult-Lite-x.y.z.exe (Windows, portable)
 
 Der Aufbau ist bewusst einfach: `engine.js` enthält Effekte, Post-Effekte, Farbkorrektur, Testbilder und die Takterkennung, `index.html` das Pult und das Ausgabe-Fenster, `main.js` die Fenster-Verwaltung von Electron.
 
+## Hinweis: Logo nach 5 Stunden
+
+Läuft PixelPult Lite **länger als 5 Stunden am Stück**, zeigt die Wand unten rechts ein kleines PixelPult-Logo. Für Partys, Proben und Vereinsfeste reicht das locker – und ein Neustart des Programms setzt die Zeit zurück. Im Pult steht dann oben „Logo auf der Wand“, damit du weißt, woher es kommt. Die Vollversion von PixelPult zeigt kein Logo.
+
 ## Lizenz – privat frei, kommerziell bitte melden
 
 PixelPult Lite steht unter der **[PolyForm Noncommercial License 1.0.0](LICENSE)**.
@@ -69,6 +73,8 @@ PixelPult Lite steht unter der **[PolyForm Noncommercial License 1.0.0](LICENSE)
 ## English (short)
 
 **PixelPult Lite** – beat-synced visuals for LED walls (Windows, Electron). 18 effects, 7 palettes, post effects (kaleidoscope, mirror, pixelate, trails, RGB split, beat zoom, invert), beat-synced programs, microphone/line-in beat detection with drop detection, test patterns and colour correction. The UI is in German.
+
+After 5 hours of continuous use, a small PixelPult logo appears in the bottom-right corner of the wall; restarting the app resets the timer.
 
 Licensed under the **PolyForm Noncommercial License 1.0.0** – free for personal and other noncommercial use. For commercial use, please get in touch via an [issue](../../issues/new).
 

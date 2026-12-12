@@ -534,7 +534,20 @@ function makeEngine(out){
     if (S.blackout){ o.fillStyle='#000'; o.fillRect(0,0,W,H); }
     else if (S.bright<1){ o.fillStyle='rgba(0,0,0,'+(1-S.bright).toFixed(3)+')'; o.fillRect(0,0,W,H); }
     try{ colorCorr(S); }catch(e){ X_ccUsed=false; }
+    if (S.wm) try{ drawWM(); }catch(e){}
     return E;
+  }
+  /* Lite-Hinweis: nach 5 Stunden am Stück kleines PixelPult-Logo unten rechts */
+  function drawWM(){
+    const u=Math.min(W,H), s=Math.max(6,Math.round(u*0.11)), g=Math.max(1,Math.round(s/14)), c=(s-2*g)/3, m=Math.max(2,Math.round(u*0.04));
+    const fs=Math.round(s*0.46), txt='PixelPult Lite', showT=fs>=7;
+    o.save(); o.globalAlpha=1; o.font='600 '+fs+'px "Segoe UI",system-ui,sans-serif'; o.textBaseline='middle';
+    const tw=showT?o.measureText(txt).width:0, gap=showT?Math.round(s*0.35):0, pad=Math.max(2,Math.round(s*0.22));
+    const bw=s+gap+tw+pad*2, bh=s+pad*2, x=W-m-bw, y=H-m-bh;
+    o.globalAlpha=0.55; o.fillStyle='#000'; o.fillRect(x,y,bw,bh); o.globalAlpha=0.9;
+    for (let i=0;i<9;i++){ const cx=x+pad+(i%3)*(c+g), cy=y+pad+Math.floor(i/3)*(c+g); o.fillStyle=i%2===0?'#f39a1e':'rgba(255,255,255,0.35)'; o.fillRect(Math.round(cx),Math.round(cy),Math.max(1,Math.round(c)),Math.max(1,Math.round(c))); }
+    if (showT){ o.fillStyle='#fff'; o.fillText(txt,x+pad+s+gap,y+bh/2+1); }
+    o.restore();
   }
   return {frame};
 }
