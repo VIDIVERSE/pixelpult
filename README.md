@@ -5,6 +5,8 @@
 PixelPult Lite ist die freie Version von PixelPult – die einfache Art, eine LED-Wand anzusteuern.
 Ein Bildschirm, ein Klick auf **„Auf die Wand“**, dann nur noch Effekt und Farbe wählen. Läuft unter Windows ohne Installation, zeigt das Bild im Vollbild auf dem zweiten Bildschirm (LED-Wand bzw. Video-Prozessor) und folgt auf Wunsch dem Takt der Musik.
 
+**Website & Live-Demo im Browser:** https://vidiverse.github.io/pixelpult/
+
 ![PixelPult Lite](docs/screenshot.png)
 
 ## Was drin ist
