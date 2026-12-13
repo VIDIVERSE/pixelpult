@@ -18,6 +18,8 @@ Ein Bildschirm, ein Klick auf **„Auf die Wand“**, dann nur noch Effekt und F
 - **Takterkennung über Mikro/Line-In** (AudioWorklet, Onset-Analyse, Tempo- und Phasen-Tracking) mit Anzeige der Sicherheit, dazu TAP und SYNC
 - **Drop-Erkennung**: nach einem Break kommt der Bass zurück → Blitz und nächster Effekt
 - **Auto-Wechsel** alle X Takte, **Strobo**, **Blitz**, **Blackout**
+- **Eigener Lauftext und eigenes Logo**: Text unten, mittig oder oben (steht still oder läuft durch), Logo als PNG an fünf Positionen, auf Wunsch pulsierend im Takt
+- **Update-Hinweis**: Gibt es auf GitHub eine neuere Version, zeigt das Pult oben „Update verfügbar“ – ein Klick öffnet die Download-Seite
 - **LED-Wand-Werkzeuge**: frei einstellbare Auflösung, Testbilder (Raster, Lauflinie, Pixel-Check, Graustufen …), **Farbkorrektur** (Weißabgleich, Gamma, Schwarzwert, Sättigung)
 
 ## In drei Schritten auf die Wand
@@ -26,7 +28,7 @@ Ein Bildschirm, ein Klick auf **„Auf die Wand“**, dann nur noch Effekt und F
 2. Unter **Einstellungen → LED-Wand** die echte Pixelanzahl der Wand eintragen (z. B. 384 × 192).
 3. **„Auf die Wand“** klicken – das Bild geht im Vollbild auf den zweiten Bildschirm. Ohne zweiten Bildschirm öffnet sich ein Fenster zum Ausprobieren.
 
-Auf dem Hauptbildschirm liegt nur, was man live braucht: Vorschau, Effekte, Farben, Helligkeit, Tempo, Blitz, Strobo und Blackout. Takterkennung, Post-Effekte, Programme, Testbilder und Farbkorrektur stehen unter **Einstellungen** (Taste `E`).
+Auf dem Hauptbildschirm liegt nur, was man live braucht: Vorschau, Effekte, Farben, Helligkeit, Tempo, Blitz, Strobo und Blackout. Takterkennung, Post-Effekte, Text & Logo, Programme, Testbilder und Farbkorrektur stehen unter **Einstellungen** (Taste `E`).
 
 ### Tasten
 
@@ -42,6 +44,8 @@ Auf dem Hauptbildschirm liegt nur, was man live braucht: Vorschau, Effekte, Farb
 | `B` | Blackout |
 | `A` | Effekte automatisch wechseln |
 | `M` | Eingang (Mikro/Line-In) an/aus |
+| `T` | Lauftext an/aus |
+| `L` | Logo an/aus |
 | `E` | Einstellungen öffnen/schließen |
 | `Esc` | Einstellungen schließen bzw. Programm stoppen |
 
@@ -72,7 +76,7 @@ PixelPult Lite steht unter der **[PolyForm Noncommercial License 1.0.0](LICENSE)
 
 ## English (short)
 
-**PixelPult Lite** – beat-synced visuals for LED walls (Windows, Electron). 18 effects, 7 palettes, post effects (kaleidoscope, mirror, pixelate, trails, RGB split, beat zoom, invert), beat-synced programs, microphone/line-in beat detection with drop detection, test patterns and colour correction. The UI is in German.
+**PixelPult Lite** – beat-synced visuals for LED walls (Windows, Electron). 18 effects, 7 palettes, post effects (kaleidoscope, mirror, pixelate, trails, RGB split, beat zoom, invert), beat-synced programs, microphone/line-in beat detection with drop detection, your own scrolling text and logo, update notice, test patterns and colour correction. The UI is in German – an English website is at https://vidiverse.github.io/pixelpult/en/.
 
 After 5 hours of continuous use, a small PixelPult logo appears in the bottom-right corner of the wall; restarting the app resets the timer.
 

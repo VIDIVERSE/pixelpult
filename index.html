@@ -69,7 +69,7 @@ h2 small{font-weight:450;color:var(--dim);font-size:0.78rem}
 .intro .row{margin-top:0.3rem}
 
 /* Live-Leiste */
-.live{display:grid;grid-template-columns:minmax(10rem,1fr) auto auto;gap:1.2rem;align-items:center}
+.live{display:flex;flex-wrap:wrap;gap:0.9rem 1.2rem;align-items:center}.live>.fd{flex:1 1 10rem;min-width:10rem}
 .fd{display:flex;flex-direction:column;gap:0.25rem;font-size:0.8rem;color:var(--mut)}
 .fd span b{color:var(--txt);font-weight:600;font-variant-numeric:tabular-nums}
 .tempo{display:flex;align-items:center;gap:0.5rem}
@@ -84,6 +84,9 @@ h2 small{font-weight:450;color:var(--dim);font-size:0.78rem}
 .tg i::after{content:"";position:absolute;left:0.15rem;top:0.15rem;width:0.75rem;height:0.75rem;border-radius:50%;background:#fff;transition:transform .15s}
 .tg.on{border-color:#5a3d12;color:var(--txt)}.tg.on i{background:var(--on)}.tg.on i::after{transform:translateX(0.85rem)}
 .tg kbd{margin-left:0.1rem}
+.stat.upd{cursor:pointer;border-color:#2d5a8a;color:#cfe3ff;background:#14243a}.stat.upd:hover{background:#1b3150}
+.logoBox{display:flex;align-items:center;gap:0.8rem}.logoBox img{max-width:9rem;max-height:4.5rem;border:1px solid var(--line2);border-radius:6px;background:repeating-conic-gradient(#222 0 25%,#2c2c2c 0 50%) 0 0/12px 12px}
+.posg{display:inline-grid;grid-template-columns:repeat(3,1.9rem);gap:0.2rem}.posg button{height:1.5rem;border:1px solid var(--line2);background:none;border-radius:4px;cursor:pointer;color:var(--mut);font-size:0.7rem}.posg button.on{background:var(--on);border-color:var(--on);color:#111}
 
 /* Effekte & Farben */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.45rem}
@@ -126,7 +129,7 @@ body.set #scrim{opacity:1;pointer-events:auto}body.set #drawer{transform:none}
 .pst select{min-width:0}
 .pst.on{border-color:var(--pgm)}.pst b{text-align:center;color:var(--mut);font-weight:600}.pst.on b{color:var(--pgm)}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:0.5rem 1rem;font-size:0.85rem;align-items:center}
-@media (max-width:980px){main{grid-template-columns:1fr}.live{grid-template-columns:1fr}}
+@media (max-width:980px){main{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -136,6 +139,7 @@ body.set #scrim{opacity:1;pointer-events:auto}body.set #drawer{transform:none}
     <div class="brand"><b>PixelPult</b><span>Lite</span></div>
     <span id="conn" class="stat">Wand nicht verbunden</span>
     <span id="micStat" class="stat">Eingang aus</span>
+    <button id="updStat" class="stat upd" style="display:none" title="Neue Version auf GitHub – Klick öffnet die Download-Seite"></button>
     <span id="wmStat" class="stat warn" style="display:none" title="PixelPult Lite läuft seit über 5 Stunden am Stück – deshalb zeigt die Wand unten rechts ein kleines PixelPult-Logo. Ein Neustart des Programms setzt die Zeit zurück.">Logo auf der Wand (über 5 Std. in Betrieb)</span>
     <span class="sp"></span>
     <button id="setBtn" class="btn ghost" title="Einstellungen (Taste E)">Einstellungen</button>
@@ -167,6 +171,8 @@ body.set #scrim{opacity:1;pointer-events:auto}body.set #drawer{transform:none}
           <button id="beatBtn" class="tg" title="Tempo und Takt aus dem Ton übernehmen (Mikro oder Line-In)"><i></i>Takt aus dem Ton</button>
           <button id="autoBtn" class="tg" title="Effekte im Takt automatisch wechseln (Taste A)"><i></i>Effekte automatisch wechseln</button>
           <button id="dropBtn" class="tg" title="Wenn nach einem Break der Bass zurückkommt: Blitz und nächster Effekt"><i></i>Bei Drop: Blitz</button>
+          <button id="txtBtn" class="tg" title="Eigenen Text auf der Wand zeigen (Taste T) – Text unter Einstellungen → Text &amp; Logo"><i></i>Lauftext</button>
+          <button id="logoBtn" class="tg" title="Eigenes Logo auf der Wand zeigen (Taste L) – Bild unter Einstellungen → Text &amp; Logo"><i></i>Logo</button>
         </div>
       </div>
     </div>
@@ -184,7 +190,7 @@ body.set #scrim{opacity:1;pointer-events:auto}body.set #drawer{transform:none}
   </main>
 
   <footer>
-    <span><kbd>1</kbd>–<kbd>9</kbd> Effekt · <kbd>Leertaste</kbd> Tap · <kbd>B</kbd> Blackout · <kbd>E</kbd> Einstellungen</span>
+    <span><kbd>1</kbd>–<kbd>9</kbd> Effekt · <kbd>Leertaste</kbd> Tap · <kbd>B</kbd> Blackout · <kbd>T</kbd> Text · <kbd>L</kbd> Logo · <kbd>E</kbd> Einstellungen</span>
     <span class="sp"></span>
     <span>PixelPult Lite · frei für private und nicht-kommerzielle Nutzung</span>
   </footer>
@@ -197,6 +203,7 @@ body.set #scrim{opacity:1;pointer-events:auto}body.set #drawer{transform:none}
     <button data-p="pWall" class="on">LED-Wand</button>
     <button data-p="pTempo">Ton &amp; Takt</button>
     <button data-p="pPfx">Bild</button>
+    <button data-p="pText">Text &amp; Logo</button>
     <button data-p="pProg">Programme</button>
     <button data-p="pHelp">Tasten</button>
   </nav>
@@ -251,6 +258,29 @@ body.set #scrim{opacity:1;pointer-events:auto}body.set #drawer{transform:none}
       <div class="row"><button id="pfxOff" class="btn sm">Alle Post-Effekte aus</button></div>
     </div>
 
+    <div class="pane" id="pText">
+      <h4>Lauftext</h4>
+      <div class="row"><input id="txt" type="text" maxlength="160" placeholder="z. B. Willkommen zur Sommerparty!" style="flex:1;min-width:14rem"><label class="chk"><input id="txtOn" type="checkbox"> Auf der Wand</label></div>
+      <div class="sl">
+        <label>Position <select id="txtPos"><option value="b">unten</option><option value="m">Mitte</option><option value="t">oben</option></select></label>
+        <label>Farbe <input id="txtCol" type="color" style="width:100%;height:1.9rem"></label>
+        <label>Größe <span class="v" id="txtSizeV"></span><input id="txtSize" type="range" min="0.1" max="0.6" step="0.01"></label>
+        <label>Tempo <span class="v" id="txtSpeedV"></span><input id="txtSpeed" type="range" min="0.2" max="3" step="0.1"></label>
+        <label class="inl"><input id="txtScroll" type="checkbox"> Immer laufen lassen</label>
+        <label class="inl"><input id="txtBg" type="checkbox"> Dunkler Balken dahinter</label>
+      </div>
+      <div class="hint">Kurze Texte stehen still in der Mitte, lange Texte laufen automatisch durch. Taste <kbd>T</kbd> schaltet den Text an und aus.</div>
+      <h4>Logo</h4>
+      <div class="logoBox"><img id="logoPrev" alt="" style="display:none"><div class="row"><button id="logoPick" class="btn sm">Bild wählen …</button><button id="logoDel" class="btn sm">Entfernen</button><label class="chk"><input id="logoOn" type="checkbox"> Auf der Wand</label></div></div>
+      <input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" hidden>
+      <div class="row" style="align-items:flex-start;gap:1.2rem">
+        <div><div class="hint" style="margin-bottom:0.3rem">Position</div><div class="posg" id="logoPos"><button data-v="tl">↖</button><span></span><button data-v="tr">↗</button><span></span><button data-v="c">●</button><span></span><button data-v="bl">↙</button><span></span><button data-v="br">↘</button></div></div>
+        <div class="sl" style="flex:1;grid-template-columns:1fr"><label>Größe <span class="v" id="logoSizeV"></span><input id="logoSize" type="range" min="0.1" max="1" step="0.01"></label>
+          <label class="inl"><input id="logoPulse" type="checkbox"> Im Takt pulsieren</label></div>
+      </div>
+      <div class="hint">Am besten ein PNG mit durchsichtigem Hintergrund. Das Bild wird auf diesem PC gespeichert, Taste <kbd>L</kbd> schaltet es an und aus.</div>
+    </div>
+
     <div class="pane" id="pProg">
       <div class="hint">Ein Programm spielt Effekte im Takt nacheinander ab (1 Takt = 4 Schläge) und beginnt dann von vorn. Ein Klick auf einen Effekt beendet es.</div>
       <div class="row"><select id="progSel"></select><input id="progName" type="text" maxlength="24" placeholder="Name" style="width:10rem">
@@ -274,6 +304,7 @@ body.set #scrim{opacity:1;pointer-events:auto}body.set #drawer{transform:none}
         <span><kbd>B</kbd></span><span>Blackout</span>
         <span><kbd>A</kbd></span><span>Effekte automatisch wechseln</span>
         <span><kbd>M</kbd></span><span>Mikro an/aus</span>
+        <span><kbd>T</kbd> · <kbd>L</kbd></span><span>Lauftext · Logo an/aus</span>
         <span><kbd>E</kbd> · <kbd>Esc</kbd></span><span>Einstellungen öffnen · schließen / Programm stoppen</span>
       </div>
       <div class="hint">Auf dem Wand-Bildschirm schaltet ein Doppelklick zwischen Fenster und Vollbild um.</div>
@@ -300,8 +331,10 @@ const DEF = {fx:0,pal:0,speed:1,bright:1,bpm:128,anchor:Date.now(),xfade:0.5,bla
   micOn:false,micId:'',micGain:1.2,micBeat:false,dropOn:false,dropMin:4,auto:false,autoBars:8,
   pfxKal:0,pfxMir:0,pfxPix:0,pfxTrail:0,pfxRgb:0,pfxZoom:0,pfxInv:false,
   ccOn:false,ccR:1,ccG:1,ccB:1,ccGamma:1,ccBlack:0,ccSat:1,introDone:false,
+  txt:'',txtOn:false,txtPos:'b',txtCol:'#ffffff',txtSize:0.22,txtSpeed:1,txtScroll:false,txtBg:false,
+  logo:'',logoOn:false,logoPos:'c',logoSize:0.5,logoPulse:false,
   progs:PROGS_DEF,prog:-1,progStep:0,progAt:0,progPalAt:0};
-const SAVE = ['fx','pal','speed','bright','bpm','xfade','resW','resH','panel','micId','micGain','micBeat','dropOn','autoBars','ccOn','ccR','ccG','ccB','ccGamma','ccBlack','ccSat','progs','introDone','auto','pfxKal','pfxMir','pfxPix','pfxTrail','pfxRgb','pfxZoom','pfxInv'];
+const SAVE = ['fx','pal','speed','bright','bpm','xfade','resW','resH','panel','micId','micGain','micBeat','dropOn','autoBars','ccOn','ccR','ccG','ccB','ccGamma','ccBlack','ccSat','progs','introDone','auto','pfxKal','pfxMir','pfxPix','pfxTrail','pfxRgb','pfxZoom','pfxInv','txt','txtOn','txtPos','txtCol','txtSize','txtSpeed','txtScroll','txtBg','logo','logoOn','logoPos','logoSize','logoPulse'];
 function load(){ try{ const j=JSON.parse(localStorage.getItem(LS)||'{}'); return Object.assign({},DEF,j,{anchor:Date.now()}); }catch(e){ return Object.assign({},DEF); } }
 const BC = new BroadcastChannel('pixelpult_lite');
 const $ = id => document.getElementById(id);
@@ -416,11 +449,28 @@ else (function(){
   /* --- Regler --- */
   const rng=(id,fmt,extra)=>{ $(id).oninput=e=>set(Object.assign({[id]:+e.target.value},extra||{})); return fmt; };
   const FMT={bright:v=>Math.round(v*100)+' %',speed:v=>v.toFixed(2).replace('.',',')+'×',xfade:v=>v?v.toFixed(1).replace('.',',')+' s':'hart',micGain:v=>v.toFixed(1).replace('.',',')+'×',autoBars:v=>v+' Takt'+(v>1?'e':''),
-    ccR:v=>Math.round(v*100)+' %',ccG:v=>Math.round(v*100)+' %',ccB:v=>Math.round(v*100)+' %',ccGamma:v=>v.toFixed(2).replace('.',','),ccBlack:v=>(Math.round(v*1000)/10).toString().replace('.',',')+' %',ccSat:v=>v.toFixed(2).replace('.',',')};
+    ccR:v=>Math.round(v*100)+' %',ccG:v=>Math.round(v*100)+' %',ccB:v=>Math.round(v*100)+' %',ccGamma:v=>v.toFixed(2).replace('.',','),ccBlack:v=>(Math.round(v*1000)/10).toString().replace('.',',')+' %',ccSat:v=>v.toFixed(2).replace('.',','),
+    txtSize:v=>Math.round(v*100)+' % der Höhe',txtSpeed:v=>v.toFixed(1).replace('.',',')+'×',logoSize:v=>Math.round(v*100)+' %'};
   ['bright','speed','xfade','micGain','autoBars'].forEach(k=>rng(k));
   ['ccR','ccG','ccB','ccGamma','ccBlack','ccSat'].forEach(k=>rng(k,null,{ccOn:true}));
   ['pfxPix','pfxTrail','pfxRgb','pfxZoom'].forEach(k=>rng(k));
   $('pfxKal').onchange=e=>set({pfxKal:+e.target.value}); $('pfxMir').onchange=e=>set({pfxMir:+e.target.value}); $('pfxInv').onchange=e=>set({pfxInv:e.target.checked});
+  /* --- Text & Logo --- */
+  $('txt').oninput=e=>set({txt:e.target.value}); $('txtOn').onchange=e=>set({txtOn:e.target.checked});
+  $('txtPos').onchange=e=>set({txtPos:e.target.value}); $('txtCol').oninput=e=>set({txtCol:e.target.value});
+  ['txtSize','txtSpeed','logoSize'].forEach(k=>rng(k));
+  $('txtScroll').onchange=e=>set({txtScroll:e.target.checked}); $('txtBg').onchange=e=>set({txtBg:e.target.checked});
+  $('logoOn').onchange=e=>set({logoOn:e.target.checked&&!!S.logo}); $('logoPulse').onchange=e=>set({logoPulse:e.target.checked});
+  $('logoPos').querySelectorAll('button').forEach(b=>b.onclick=()=>set({logoPos:b.dataset.v}));
+  $('logoPick').onclick=()=>$('logoFile').click(); $('logoDel').onclick=()=>set({logo:'',logoOn:false});
+  $('logoFile').onchange=e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; if (!f) return;
+    const rd=new FileReader(); rd.onload=()=>{ const im=new Image(); im.onload=()=>{
+      const mx=512, k=Math.min(1,mx/Math.max(im.naturalWidth||mx,im.naturalHeight||mx)), c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round((im.naturalWidth||mx)*k)); c.height=Math.max(1,Math.round((im.naturalHeight||mx)*k));
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height); set({logo:c.toDataURL('image/png'),logoOn:true}); };
+      im.onerror=()=>{ $('logoPick').textContent='Bild nicht lesbar – PNG/JPG wählen …'; }; im.src=rd.result; }; rd.readAsDataURL(f); };
+  $('txtBtn').onclick=()=>{ if (!S.txt.trim()){ openSet('pText'); $('txt').focus(); return; } set({txtOn:!S.txtOn}); };
+  $('logoBtn').onclick=()=>{ if (!S.logo){ openSet('pText'); return; } set({logoOn:!S.logoOn}); };
   $('pfxOff').onclick=()=>set({pfxKal:0,pfxMir:0,pfxPix:0,pfxTrail:0,pfxRgb:0,pfxZoom:0,pfxInv:false});
   $('ccOn').onchange=e=>set({ccOn:e.target.checked}); $('ccReset').onclick=()=>set({ccR:1,ccG:1,ccB:1,ccGamma:1,ccBlack:0,ccSat:1});
   $('test').innerHTML=TESTS.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join(''); $('test').onchange=e=>set({test:+e.target.value});
@@ -460,6 +510,8 @@ else (function(){
     else if (k==='a'||k==='A') set({auto:!S.auto,prog:S.auto?S.prog:-1});
     else if (k==='f'||k==='F') set({flashUntil:Date.now()+300});
     else if ((k==='s'||k==='S') && !e.repeat) set({strobe:true});
+    else if (k==='t'||k==='T') $('txtBtn').click();
+    else if (k==='l'||k==='L') $('logoBtn').click();
     else if (k==='m'||k==='M'){ set({micOn:!S.micOn}); if (S.micOn) listMics(); }
     else if (k==='Escape') progStop();
     else return; e.preventDefault(); });
@@ -472,6 +524,12 @@ else (function(){
     $('beatBtn').classList.toggle('on',!!(S.micBeat&&S.micOn)); $('dropBtn').classList.toggle('on',!!(S.dropOn&&S.micOn)); $('intro').style.display=S.introDone?'none':'';
     $('fxHint').textContent=S.prog>=0&&progList()[S.prog]?'▶ Programm „'+progList()[S.prog].n+'“ läuft · Esc stoppt':'Klick = sofort auf der Wand';
     for (const k of ['bright','speed','xfade','micGain','autoBars','ccR','ccG','ccB','ccGamma','ccBlack','ccSat']){ const el=$(k); if (document.activeElement!==el) el.value=S[k]; const v=$(k+'V')||$(k+'v'); if (v) v.textContent=FMT[k](+S[k]); }
+    $('txtBtn').classList.toggle('on',!!(S.txtOn&&S.txt.trim())); $('logoBtn').classList.toggle('on',!!(S.logoOn&&S.logo));
+    if (document.activeElement!==$('txt')) $('txt').value=S.txt; $('txtOn').checked=!!S.txtOn; $('txtPos').value=S.txtPos; $('txtCol').value=S.txtCol;
+    $('txtScroll').checked=!!S.txtScroll; $('txtBg').checked=!!S.txtBg; $('logoOn').checked=!!S.logoOn; $('logoPulse').checked=!!S.logoPulse;
+    for (const k of ['txtSize','txtSpeed','logoSize']){ const el=$(k); if (document.activeElement!==el) el.value=S[k]; $(k+'V').textContent=FMT[k](+S[k]); }
+    $('logoPos').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.logoPos));
+    if ($('logoPrev').dataset.src!==S.logo){ $('logoPrev').dataset.src=S.logo; $('logoPrev').src=S.logo||''; $('logoPrev').style.display=S.logo?'':'none'; }
     for (const k of ['pfxPix','pfxTrail','pfxRgb','pfxZoom']){ const el=$(k); if (document.activeElement!==el) el.value=+S[k]||0; }
     $('pfxKal').value=String(S.pfxKal|0); $('pfxMir').value=String(S.pfxMir|0); $('pfxInv').checked=!!S.pfxInv; $('ccOn').checked=!!S.ccOn;
     const PN={pfxKal:'Kaleidoskop',pfxMir:'Spiegeln',pfxPix:'Pixel-Look',pfxTrail:'Spuren',pfxRgb:'RGB-Versatz',pfxZoom:'Zoom-Puls',pfxInv:'Invertieren'};
@@ -505,6 +563,14 @@ else (function(){
   setInterval(()=>{ const ok=Date.now()-outSeen<2500; $('conn').textContent=ok?'Wand verbunden · '+outFps+' fps':'Wand nicht verbunden'; $('conn').className='stat '+(!ok?'':outFps>=45?'ok':'warn'); $('outBtn').textContent=(outOpen||ok)?'Wand-Fenster schließen':'Auf die Wand';
     $('outBtn').classList.toggle('primary',!(outOpen||ok)); $('liveTag').textContent=ok?'LIVE':'VORSCHAU'; $('liveTag').classList.toggle('live',ok);
     $('micStat').textContent=S.micOn?(MIC.AU.err?'Eingang: Fehler':'Eingang an'+(S.micBeat?' · Takt aus dem Ton':'')):'Eingang aus'; $('micStat').className='stat '+(S.micOn?(MIC.AU.err?'bad':'ok'):''); },500);
+  /* --- Update-Hinweis: neueste Version auf GitHub prüfen (nur lesen, nichts wird geladen) --- */
+  const VER='1.4.0', REL='https://github.com/VIDIVERSE/pixelpult/releases/latest';
+  const vnum=v=>String(v||'').replace(/^v/i,'').split('.').map(x=>parseInt(x,10)||0);
+  const newer=(a,b)=>{ const x=vnum(a), y=vnum(b); for (let i=0;i<3;i++){ if ((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; };
+  async function checkUpd(){ try{ const r=await fetch('https://api.github.com/repos/VIDIVERSE/pixelpult/releases/latest',{headers:{Accept:'application/vnd.github+json'}}); if (!r.ok) return;
+      const j=await r.json(), tag=j&&j.tag_name; if (tag && newer(tag,VER)){ const b=$('updStat'); b.textContent='Update '+String(tag).replace(/^v/i,'')+' verfügbar'; b.dataset.url=j.html_url||REL; b.style.display=''; } }catch(e){} }
+  $('updStat').onclick=()=>{ const u=$('updStat').dataset.url||REL; if (APP&&APP.openRelease) APP.openRelease(u); else window.open(u,'_blank','noopener'); };
+  setTimeout(checkUpd,3000); setInterval(checkUpd,6*3600*1000);
   if (S.micOn) listMics();
   progRender(); ui(); BC.postMessage({t:'state',S});
 })();

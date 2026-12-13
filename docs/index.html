@@ -8,6 +8,8 @@
 <meta property="og:title" content="PixelPult Lite">
 <meta property="og:description" content="LED-Wände einfach im Takt der Musik steuern – kostenlos für private und gemeinnützige Nutzung.">
 <meta property="og:image" content="screenshot.png">
+<link rel="alternate" hreflang="de" href="https://vidiverse.github.io/pixelpult/">
+<link rel="alternate" hreflang="en" href="https://vidiverse.github.io/pixelpult/en/">
 <style>
 :root{
   --bg:#141619;--panel:#1b1e22;--panel2:#23272c;--line:#2a2e34;--line2:#363b42;
@@ -77,7 +79,7 @@ h2{font:650 clamp(1.6rem,3vw,2.1rem)/1.15 var(--disp);letter-spacing:-0.02em;mar
 .steps b{display:block;font-size:1.05rem;margin-bottom:0.3rem}
 .steps p{margin:0;color:var(--mut);font-size:0.95rem}
 .shot{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
-.shot img{display:block;width:100%;height:auto}
+.shot img,.shot video{display:block;width:100%;height:auto}
 .shot figcaption{padding:0.8rem 1rem;color:var(--mut);font-size:0.9rem;border-top:1px solid var(--line)}
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 3rem}
 .feat h3{margin:0 0 0.35rem;font:650 1.08rem/1.3 var(--ui)}
@@ -99,6 +101,7 @@ footer a{color:var(--mut)}
   .steps,.feat,.lic{grid-template-columns:1fr}
   .top nav{display:none}
 }
+.lang{color:var(--mut);text-decoration:none;border:1px solid var(--line2);border-radius:6px;padding:0.2rem 0.5rem;font-size:0.82rem}.lang:hover{color:var(--txt)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -108,6 +111,7 @@ footer a{color:var(--mut)}
     <a class="brand" href="#"><b>PixelPult</b><span>Lite</span></a>
     <span class="sp"></span>
     <nav aria-label="Seite"><a href="#ausprobieren">Ausprobieren</a><a href="#so-gehts">So geht’s</a><a href="#lizenz">Lizenz</a><a href="https://github.com/VIDIVERSE/pixelpult">GitHub</a></nav>
+    <a class="lang" href="en/" hreflang="en" lang="en">English</a>
   </header>
 
   <div class="hero">
@@ -145,7 +149,7 @@ footer a{color:var(--mut)}
   <section>
     <h2>Ein Bildschirm. Alles, was du live brauchst.</h2>
     <p class="sub">Vorschau, Effekte und Farben auf einen Blick – dazu Helligkeit, Tempo, Blitz, Strobo und Blackout. Alles Weitere liegt aufgeräumt unter „Einstellungen“.</p>
-    <figure class="shot"><img src="screenshot.png" alt="Das Pult von PixelPult Lite mit Vorschau, Effekten, Farben und Live-Leiste" loading="lazy" width="1440" height="900"><figcaption>PixelPult Lite 1.2 – das ganze Pult auf einer Seite.</figcaption></figure>
+    <figure class="shot"><video src="demo.mp4" poster="demo-poster.jpg" width="1280" height="800" autoplay muted loop playsinline preload="metadata" aria-label="20 Sekunden PixelPult Lite: Effekte und Farben wechseln, Lauftext und Logo einblenden"></video><figcaption>PixelPult Lite 1.4 in 20 Sekunden – Effekte, Farben, eigener Lauftext und eigenes Logo.</figcaption></figure>
   </section>
 
   <section>
@@ -155,6 +159,8 @@ footer a{color:var(--mut)}
       <div><h3>18 Effekte, 7 Farbwelten</h3><p>Von ruhiger Welle bis Laser und Konfetti. Weiche Überblendungen, dazu Post-Effekte wie Kaleidoskop, Spiegeln und Pixel-Look.</p></div>
       <div><h3>Takt aus dem Ton</h3><p>Mikro oder Line-In vom DJ-Pult: PixelPult Lite erkennt Tempo und „1“ und zeigt, wie sicher es ist. Ohne Ton reicht Tap.</p></div>
       <div><h3>Läuft auch allein</h3><p>Effekte automatisch im Takt wechseln oder eigene Programme bauen – etwa „8 Takte Welle, dann 8 Takte Tunnel“.</p></div>
+      <div><h3>Dein Text, dein Logo</h3><p>Ein Lauftext für Begrüßung oder Ansagen und dein eigenes Logo als PNG – an fünf Positionen, auf Wunsch pulsierend im Takt.</p></div>
+      <div><h3>Bleibt aktuell</h3><p>Gibt es eine neue Version, zeigt das Pult oben „Update verfügbar“. Ein Klick öffnet die Download-Seite – installiert wird nichts heimlich.</p></div>
       <div><h3>Werkzeuge für die Wand</h3><p>Testbilder mit Panel-Nummern, Lauflinie und Vollfarben. Farbkorrektur für Weißabgleich, Gamma und Schwarzwert.</p></div>
     </div>
   </section>

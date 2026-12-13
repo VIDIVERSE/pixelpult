@@ -1,6 +1,6 @@
 /* PixelPult Lite – Electron-Hauptprozess
    Pult-Fenster + Ausgabe-Fenster (Vollbild auf dem zweiten Bildschirm = LED-Wand). */
-const { app, BrowserWindow, ipcMain, screen, Menu, session } = require('electron');
+const { app, BrowserWindow, ipcMain, screen, Menu, session, shell } = require('electron');
 const path = require('path');
 
 let win = null, out = null;
@@ -40,4 +40,7 @@ app.whenReady().then(() => {
 ipcMain.handle('openOutput', () => openOutput());
 ipcMain.handle('closeOutput', () => closeOutput());
 ipcMain.handle('displays', () => screen.getAllDisplays().length);
+ipcMain.handle('version', () => app.getVersion());
+/* Nur Seiten dieses Projekts auf GitHub im Browser öffnen (Update-Hinweis) */
+ipcMain.handle('openRelease', (e, url) => { if (typeof url === 'string' && /^https:\/\/github\.com\/VIDIVERSE\/pixelpult(\/|$)/.test(url)) shell.openExternal(url); });
 app.on('window-all-closed', () => app.quit());

@@ -531,11 +531,40 @@ function makeEngine(out){
       if (ms<(S.flashUntil||0)){ o.fillStyle='rgba(255,255,255,'+((S.flashUntil-ms)/300).toFixed(3)+')'; o.fillRect(0,0,W,H); }
     }
     if (fadeDur>0){ const p=(now-fadeStart)/fadeDur; if (p<1){ o.globalAlpha=1-p; o.drawImage(snap,0,0); o.globalAlpha=1; } else fadeDur=0; }
+    if (!(S.test>0)) try{ overlay(S,E); }catch(e){}
     if (S.blackout){ o.fillStyle='#000'; o.fillRect(0,0,W,H); }
     else if (S.bright<1){ o.fillStyle='rgba(0,0,0,'+(1-S.bright).toFixed(3)+')'; o.fillRect(0,0,W,H); }
     try{ colorCorr(S); }catch(e){ X_ccUsed=false; }
     if (S.wm) try{ drawWM(); }catch(e){}
     return E;
+  }
+  /* Eigenes Logo und Lauftext über dem Effekt */
+  const IMG={src:'',img:null};
+  function overlay(S,E){
+    if (S.logoOn && S.logo){
+      if (IMG.src!==S.logo){ IMG.src=S.logo; IMG.img=new Image(); IMG.img.src=S.logo; }
+      const im=IMG.img;
+      if (im && im.complete && im.naturalWidth){
+        const u=Math.min(W,H), k=(S.logoSize||0.5)*(S.logoPulse?1+0.08*E.pulse:1);
+        let h=u*k, w=h*im.naturalWidth/im.naturalHeight; if (w>W*0.96){ w=W*0.96; h=w*im.naturalHeight/im.naturalWidth; }
+        const m=Math.round(u*0.05), pos=S.logoPos||'c';
+        const x=pos==='c'?(W-w)/2:pos.indexOf('l')>=0?m:W-m-w, y=pos==='c'?(H-h)/2:pos.indexOf('t')>=0?m:H-m-h;
+        o.save(); o.globalAlpha=1; o.imageSmoothingEnabled=true; o.drawImage(im,Math.round(x),Math.round(y),Math.round(w),Math.round(h)); o.restore();
+      }
+    }
+    const t=(S.txt||'').trim();
+    if (S.txtOn && t){
+      const fs=Math.max(7,Math.round(H*(S.txtSize||0.22)));
+      o.save(); o.globalAlpha=1; o.font='800 '+fs+'px "Segoe UI",system-ui,sans-serif'; o.textBaseline='middle';
+      const tw=o.measureText(t).width, gap=fs*1.5, band=Math.round(fs*1.35), pos=S.txtPos||'b';
+      const yc=pos==='t'?band/2:pos==='m'?H/2:H-band/2;
+      if (S.txtBg){ o.globalAlpha=0.6; o.fillStyle='#000'; o.fillRect(0,Math.round(yc-band/2),W,band); o.globalAlpha=1; }
+      o.fillStyle=S.txtCol||'#ffffff';
+      if (tw<=W*0.9 && !S.txtScroll){ o.textAlign='center'; o.fillText(t,W/2,yc); }
+      else { const v=(S.txtSpeed||1)*H*0.5, span=tw+gap, off=(performance.now()/1000*v)%span; o.textAlign='left';
+        for (let x=((W-off)%span+span)%span-span; x<W; x+=span) o.fillText(t,Math.round(x),yc); }
+      o.restore();
+    }
   }
   /* Lite-Hinweis: nach 5 Stunden am Stück kleines PixelPult-Logo unten rechts */
   function drawWM(){
