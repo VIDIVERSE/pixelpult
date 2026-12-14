@@ -95,6 +95,17 @@ h2{font:650 clamp(1.6rem,3vw,2.1rem)/1.15 var(--disp);letter-spacing:-0.02em;mar
 footer{color:var(--dim);font-size:0.85rem;padding:1.4rem 0 2.4rem;display:flex;flex-wrap:wrap;gap:0.5rem 1.5rem}
 footer a{color:var(--mut)}
 
+/* Kontakt */
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.2rem;max-width:44rem}
+.form label{display:flex;flex-direction:column;gap:0.35rem;font-size:0.88rem;color:var(--mut)}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{font:inherit;font-size:0.98rem;color:var(--txt);background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:0.65rem 0.8rem}
+.form textarea{min-height:9rem;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--focus);outline-offset:1px}
+.form .hp{position:absolute;left:-9999px}
+.form .row{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.form .msg{font-size:0.92rem}.form .msg.ok{color:#7fdcaa}.form .msg.err{color:#ff8a80}
+@media (max-width:820px){.form{grid-template-columns:1fr}}
 @media (max-width:820px){
   .hero{grid-template-columns:1fr;gap:1.2rem;padding-top:2rem}
   .ctl{grid-template-columns:1fr}
@@ -110,7 +121,7 @@ footer a{color:var(--mut)}
   <header class="top">
     <a class="brand" href="#"><b>PixelPult</b><span>Lite</span></a>
     <span class="sp"></span>
-    <nav aria-label="Seite"><a href="#ausprobieren">Ausprobieren</a><a href="#so-gehts">So geht’s</a><a href="#lizenz">Lizenz</a><a href="https://github.com/VIDIVERSE/pixelpult">GitHub</a></nav>
+    <nav aria-label="Seite"><a href="#ausprobieren">Ausprobieren</a><a href="#so-gehts">So geht’s</a><a href="#lizenz">Lizenz</a><a href="#kontakt">Kontakt</a><a href="https://github.com/VIDIVERSE/pixelpult">GitHub</a></nav>
     <a class="lang" href="en/" hreflang="en" lang="en">English</a>
   </header>
 
@@ -171,8 +182,25 @@ footer a{color:var(--mut)}
     <div class="lic">
       <div class="box free"><h3>Kostenlos</h3><ul><li>private Partys, Hobby, Proberaum</li><li>Vereine, Schulen und andere gemeinnützige Organisationen</li><li>Ausprobieren, Lernen, Verändern</li></ul>
         <p style="margin-top:0.8rem;font-size:0.92rem">Einziger Unterschied zur Vollversion im Betrieb: Läuft Lite länger als 5 Stunden am Stück, zeigt die Wand unten rechts ein kleines PixelPult-Logo. Ein Neustart setzt die Zeit zurück.</p></div>
-      <div class="box"><h3>Kommerziell? Kurz melden.</h3><p>Für bezahlte Veranstaltungen, Verleih oder den Einsatz in einer Firma braucht es eine eigene Lizenz. Schreib einfach ein <a href="https://github.com/VIDIVERSE/pixelpult/issues/new">Issue auf GitHub</a>. Es gibt auch die Vollversion von PixelPult – mit Fernbedienung, Stream Deck, MIDI, Lichtpult-Anbindung und Show-Timeline.</p></div>
+      <div class="box"><h3>Kommerziell? Kurz melden.</h3><p>Für bezahlte Veranstaltungen, Verleih oder den Einsatz in einer Firma braucht es eine eigene Lizenz. Schreib einfach über das <a href="#kontakt">Kontaktformular</a> oder ein <a href="https://github.com/VIDIVERSE/pixelpult/issues/new">Issue auf GitHub</a>. Es gibt auch die Vollversion von PixelPult – mit Fernbedienung, Stream Deck, MIDI, Lichtpult-Anbindung und Show-Timeline.</p></div>
     </div>
+  </section>
+
+  <section id="kontakt">
+    <h2>Schreib mir</h2>
+    <p class="sub">Frage, Idee, Fehler oder Anfrage für eine kommerzielle Lizenz – die Nachricht landet direkt bei mir im Postfach.</p>
+    <form class="form" id="kform" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="80de9caf-1461-49f0-b230-aeee2d715e01">
+      <input type="hidden" name="subject" value="PixelPult Lite – Kontaktformular">
+      <input type="hidden" name="from_name" value="PixelPult Lite Website">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
+      <label>E-Mail (für die Antwort)<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+      <label class="full">Worum geht’s?<select name="topic"><option>Frage</option><option>Idee / Wunsch</option><option>Fehler</option><option>Kommerzielle Lizenz / Vollversion</option><option>Sonstiges</option></select></label>
+      <label class="full">Nachricht<textarea name="message" required maxlength="5000"></textarea></label>
+      <div class="row"><button class="btn primary" type="submit">Nachricht senden</button><span class="msg" id="kmsg" role="status" aria-live="polite"></span></div>
+      <p class="note full" style="margin:0">Deine Angaben werden nur zum Beantworten der Nachricht genutzt und über den Dienst Web3Forms zugestellt.</p>
+    </form>
   </section>
 
   <div class="final">
@@ -185,6 +213,7 @@ footer a{color:var(--mut)}
     <a href="https://github.com/VIDIVERSE/pixelpult">GitHub</a>
     <a href="https://github.com/VIDIVERSE/pixelpult/blob/main/LICENSE">Lizenz</a>
     <a href="https://github.com/VIDIVERSE/pixelpult/issues">Fehler melden</a>
+    <a href="#kontakt">Kontakt</a>
   </footer>
 </div>
 
@@ -218,6 +247,23 @@ footer a{color:var(--mut)}
     requestAnimationFrame(loop);
   })();
   ui();
+})();
+</script>
+<script>
+'use strict';
+(function(){
+  const f=document.getElementById('kform'), m=document.getElementById('kmsg'), b=f.querySelector('button');
+  f.addEventListener('submit',async e=>{
+    e.preventDefault(); if (f.botcheck.checked) return;
+    b.disabled=true; m.className='msg'; m.textContent='Wird gesendet …';
+    try{
+      const r=await fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
+      const j=await r.json().catch(()=>({}));
+      if (r.ok && j.success){ f.reset(); m.className='msg ok'; m.textContent='Danke! Deine Nachricht ist angekommen.'; }
+      else throw new Error(j.message||r.status);
+    }catch(err){ m.className='msg err'; m.textContent='Das hat leider nicht geklappt. Versuch es später noch mal oder schreib ein Issue auf GitHub.'; }
+    b.disabled=false;
+  });
 })();
 </script>
 </body>

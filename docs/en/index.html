@@ -95,6 +95,17 @@ h2{font:650 clamp(1.6rem,3vw,2.1rem)/1.15 var(--disp);letter-spacing:-0.02em;mar
 footer{color:var(--dim);font-size:0.85rem;padding:1.4rem 0 2.4rem;display:flex;flex-wrap:wrap;gap:0.5rem 1.5rem}
 footer a{color:var(--mut)}
 
+/* Kontakt */
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.2rem;max-width:44rem}
+.form label{display:flex;flex-direction:column;gap:0.35rem;font-size:0.88rem;color:var(--mut)}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{font:inherit;font-size:0.98rem;color:var(--txt);background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:0.65rem 0.8rem}
+.form textarea{min-height:9rem;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--focus);outline-offset:1px}
+.form .hp{position:absolute;left:-9999px}
+.form .row{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.form .msg{font-size:0.92rem}.form .msg.ok{color:#7fdcaa}.form .msg.err{color:#ff8a80}
+@media (max-width:820px){.form{grid-template-columns:1fr}}
 @media (max-width:820px){
   .hero{grid-template-columns:1fr;gap:1.2rem;padding-top:2rem}
   .ctl{grid-template-columns:1fr}
@@ -110,7 +121,7 @@ footer a{color:var(--mut)}
   <header class="top">
     <a class="brand" href="#"><b>PixelPult</b><span>Lite</span></a>
     <span class="sp"></span>
-    <nav aria-label="Page"><a href="#try">Try it</a><a href="#how">How it works</a><a href="#license">License</a><a href="https://github.com/VIDIVERSE/pixelpult">GitHub</a></nav>
+    <nav aria-label="Page"><a href="#try">Try it</a><a href="#how">How it works</a><a href="#license">License</a><a href="#contact">Contact</a><a href="https://github.com/VIDIVERSE/pixelpult">GitHub</a></nav>
     <a class="lang" href="../" hreflang="de" lang="de">Deutsch</a>
   </header>
 
@@ -171,8 +182,25 @@ footer a{color:var(--mut)}
     <div class="lic">
       <div class="box free"><h3>Free</h3><ul><li>private parties, hobby, rehearsal room</li><li>clubs, schools and other nonprofit organisations</li><li>trying out, learning, modifying</li></ul>
         <p style="margin-top:0.8rem;font-size:0.92rem">The only difference to the full version in use: if Lite runs for more than 5 hours in a row, the wall shows a small PixelPult logo in the bottom-right corner. Restarting resets the timer.</p></div>
-      <div class="box"><h3>Commercial? Just get in touch.</h3><p>Paid events, rental or use within a company need a separate license. Simply open an <a href="https://github.com/VIDIVERSE/pixelpult/issues/new">issue on GitHub</a>. There is also the full version of PixelPult – with remote control, Stream Deck, MIDI, lighting desk link and show timeline.</p></div>
+      <div class="box"><h3>Commercial? Just get in touch.</h3><p>Paid events, rental or use within a company need a separate license. Simply use the <a href="#contact">contact form</a> or open an <a href="https://github.com/VIDIVERSE/pixelpult/issues/new">issue on GitHub</a>. There is also the full version of PixelPult – with remote control, Stream Deck, MIDI, lighting desk link and show timeline.</p></div>
     </div>
+  </section>
+
+  <section id="contact">
+    <h2>Get in touch</h2>
+    <p class="sub">Question, idea, bug or a request for a commercial license – your message goes straight to my inbox.</p>
+    <form class="form" id="kform" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="80de9caf-1461-49f0-b230-aeee2d715e01">
+      <input type="hidden" name="subject" value="PixelPult Lite – contact form">
+      <input type="hidden" name="from_name" value="PixelPult Lite Website">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
+      <label>Email (for the reply)<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+      <label class="full">What’s it about?<select name="topic"><option>Question</option><option>Idea / request</option><option>Bug</option><option>Commercial license / full version</option><option>Other</option></select></label>
+      <label class="full">Message<textarea name="message" required maxlength="5000"></textarea></label>
+      <div class="row"><button class="btn primary" type="submit">Send message</button><span class="msg" id="kmsg" role="status" aria-live="polite"></span></div>
+      <p class="note full" style="margin:0">Your details are only used to reply to your message and are delivered via the Web3Forms service.</p>
+    </form>
   </section>
 
   <div class="final">
@@ -185,6 +213,7 @@ footer a{color:var(--mut)}
     <a href="https://github.com/VIDIVERSE/pixelpult">GitHub</a>
     <a href="https://github.com/VIDIVERSE/pixelpult/blob/main/LICENSE">License</a>
     <a href="https://github.com/VIDIVERSE/pixelpult/issues">Report a bug</a>
+    <a href="#contact">Contact</a>
   </footer>
 </div>
 
@@ -218,6 +247,23 @@ footer a{color:var(--mut)}
     requestAnimationFrame(loop);
   })();
   ui();
+})();
+</script>
+<script>
+'use strict';
+(function(){
+  const f=document.getElementById('kform'), m=document.getElementById('kmsg'), b=f.querySelector('button');
+  f.addEventListener('submit',async e=>{
+    e.preventDefault(); if (f.botcheck.checked) return;
+    b.disabled=true; m.className='msg'; m.textContent='Sending …';
+    try{
+      const r=await fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
+      const j=await r.json().catch(()=>({}));
+      if (r.ok && j.success){ f.reset(); m.className='msg ok'; m.textContent='Thanks! Your message has arrived.'; }
+      else throw new Error(j.message||r.status);
+    }catch(err){ m.className='msg err'; m.textContent='Sorry, that didn’t work. Please try again later or open an issue on GitHub.'; }
+    b.disabled=false;
+  });
 })();
 </script>
 </body>
