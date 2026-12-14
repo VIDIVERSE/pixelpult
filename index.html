@@ -94,7 +94,18 @@ h2 small{font-weight:450;color:var(--dim);font-size:0.78rem}
 .fx:hover{background:var(--hover)}
 .fx .k{margin-left:auto;font:600 0.7rem "Cascadia Mono",Consolas,monospace;color:var(--dim)}
 .fx.on{background:var(--pgm);border-color:var(--pgm);color:#fff}.fx.on .k{color:#ffd3cf}
-.pals{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0.45rem}
+.pals{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0.45rem}
+.pal.my{background:repeating-conic-gradient(#2a2e34 0 25%,#1d2025 0 50%) 0 0/10px 10px}
+.favs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0.45rem}
+.fav{position:relative;height:2.9rem;border-radius:var(--rk);border:1px solid var(--line2);background:var(--panel2);cursor:pointer;display:flex;flex-direction:column;justify-content:center;padding:0 0.6rem 0.25rem;text-align:left;overflow:hidden}
+.fav:hover{background:var(--hover)}
+.fav .k{font:600 0.66rem "Cascadia Mono",Consolas,monospace;color:var(--dim)}
+.fav .n{font-size:0.82rem;font-weight:560;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fav .c{position:absolute;left:0;right:0;bottom:0;height:0.25rem}
+.fav.empty{border-style:dashed;background:none}.fav.empty .n{color:var(--dim);font-weight:450}
+.fav.on{border-color:var(--pgm)}
+.fav.saved{animation:sv .6s}@keyframes sv{from{background:var(--on)}}
+.mycols{display:flex;gap:0.4rem;align-items:center}.mycols input[type=color]{width:2.6rem;height:1.9rem;padding:0;border:1px solid var(--line2);border-radius:6px;background:none}
 .pal{height:2.4rem;border-radius:var(--rk);border:2px solid transparent;cursor:pointer;padding:0;position:relative}
 .pal span{position:absolute;left:0;right:0;top:calc(100% + 0.2rem);font-size:0.68rem;color:var(--mut);text-align:center;white-space:nowrap}
 .pal.on{border-color:#fff}.pal.on span{color:var(--txt)}
@@ -173,6 +184,7 @@ body.set #scrim{opacity:1;pointer-events:auto}body.set #drawer{transform:none}
           <button id="dropBtn" class="tg" title="Wenn nach einem Break der Bass zurückkommt: Blitz und nächster Effekt"><i></i>Bei Drop: Blitz</button>
           <button id="txtBtn" class="tg" title="Eigenen Text auf der Wand zeigen (Taste T) – Text unter Einstellungen → Text &amp; Logo"><i></i>Lauftext</button>
           <button id="logoBtn" class="tg" title="Eigenes Logo auf der Wand zeigen (Taste L) – Bild unter Einstellungen → Text &amp; Logo"><i></i>Logo</button>
+          <button id="cdBtn" class="tg" title="Countdown starten oder stoppen (Taste K) – Zeit unter Einstellungen → Text &amp; Logo"><i></i>Countdown</button>
         </div>
       </div>
     </div>
@@ -186,11 +198,15 @@ body.set #scrim{opacity:1;pointer-events:auto}body.set #drawer{transform:none}
         <h2>Farbe <small>Taste C = nächste</small></h2>
         <div id="palRow" class="pals"></div>
       </div>
+      <div class="card">
+        <h2>Favoriten <small>Klick = abrufen · Shift+Klick = speichern · Rechtsklick = löschen</small></h2>
+        <div id="favRow" class="favs"></div>
+      </div>
     </div>
   </main>
 
   <footer>
-    <span><kbd>1</kbd>–<kbd>9</kbd> Effekt · <kbd>Leertaste</kbd> Tap · <kbd>B</kbd> Blackout · <kbd>T</kbd> Text · <kbd>L</kbd> Logo · <kbd>E</kbd> Einstellungen</span>
+    <span><kbd>1</kbd>–<kbd>9</kbd> Effekt · <kbd>Leertaste</kbd> Tap · <kbd>B</kbd> Blackout · <kbd>T</kbd> Text · <kbd>L</kbd> Logo · <kbd>F1</kbd>–<kbd>F8</kbd> Favorit · <kbd>K</kbd> Countdown · <kbd>E</kbd> Einstellungen</span>
     <span class="sp"></span>
     <span>PixelPult Lite · frei für private und nicht-kommerzielle Nutzung</span>
   </footer>
@@ -256,6 +272,9 @@ body.set #scrim{opacity:1;pointer-events:auto}body.set #drawer{transform:none}
         <label class="inl"><input id="pfxInv" type="checkbox"> Invertieren</label>
       </div>
       <div class="row"><button id="pfxOff" class="btn sm">Alle Post-Effekte aus</button></div>
+      <h4>Eigene Farbwelt</h4>
+      <div class="row"><div class="mycols" id="myCols"></div><select id="myN" aria-label="Anzahl Farben"><option value="2">2 Farben</option><option value="3">3 Farben</option><option value="4">4 Farben</option></select><button id="myUse" class="btn sm">Jetzt verwenden</button></div>
+      <div class="hint">Eigene Farben, z. B. in Vereins- oder Hochzeitsfarben. Sie erscheinen als achte Farbwelt „Eigene“ und werden gespeichert.</div>
     </div>
 
     <div class="pane" id="pText">
@@ -279,6 +298,18 @@ body.set #scrim{opacity:1;pointer-events:auto}body.set #drawer{transform:none}
           <label class="inl"><input id="logoPulse" type="checkbox"> Im Takt pulsieren</label></div>
       </div>
       <div class="hint">Am besten ein PNG mit durchsichtigem Hintergrund. Das Bild wird auf diesem PC gespeichert, Taste <kbd>L</kbd> schaltet es an und aus.</div>
+      <h4>Countdown</h4>
+      <div class="row"><select id="cdMode"><option value="min">Minuten</option><option value="time">bis Uhrzeit</option></select>
+        <input id="cdMin" type="number" min="1" max="600" style="width:5rem" aria-label="Minuten"><input id="cdTime" type="time" aria-label="Uhrzeit">
+        <button id="cdGo" class="btn sm">&#9654; Starten</button></div>
+      <div class="sl">
+        <label>Text darüber <input id="cdLabel" type="text" maxlength="40" placeholder="z. B. Noch bis Mitternacht"></label>
+        <label>Text bei 0 <input id="cdDone" type="text" maxlength="40" placeholder="z. B. Frohes neues Jahr!"></label>
+        <label>Farbe <input id="cdCol" type="color" style="width:100%;height:1.9rem"></label>
+        <label class="inl"><input id="cdFlash" type="checkbox"> Bei 0 blitzen</label>
+      </div>
+      <div id="cdStat" class="hint"></div>
+      <div class="hint">Die Restzeit steht groß in der Mitte der Wand, die letzten 10 Sekunden pulsieren im Takt. Der Text bei 0 bleibt eine Minute stehen. Taste <kbd>K</kbd> startet oder stoppt den Countdown.</div>
     </div>
 
     <div class="pane" id="pProg">
@@ -305,10 +336,13 @@ body.set #scrim{opacity:1;pointer-events:auto}body.set #drawer{transform:none}
         <span><kbd>A</kbd></span><span>Effekte automatisch wechseln</span>
         <span><kbd>M</kbd></span><span>Mikro an/aus</span>
         <span><kbd>T</kbd> · <kbd>L</kbd></span><span>Lauftext · Logo an/aus</span>
+        <span><kbd>F1</kbd>–<kbd>F8</kbd></span><span>Favorit abrufen (mit <kbd>Shift</kbd>: aktuellen Look speichern)</span>
+        <span><kbd>K</kbd></span><span>Countdown starten / stoppen</span>
         <span><kbd>E</kbd> · <kbd>Esc</kbd></span><span>Einstellungen öffnen · schließen / Programm stoppen</span>
       </div>
       <div class="hint">Auf dem Wand-Bildschirm schaltet ein Doppelklick zwischen Fenster und Vollbild um.</div>
       <div class="hint">PixelPult Lite ist die freie Version von PixelPult – kostenlos für private und nicht-kommerzielle Nutzung (PolyForm Noncommercial, siehe LICENSE).</div>
+      <div class="row"><button id="licBtn" class="btn sm">Kommerzielle Lizenz anfragen</button><span class="hint">Öffnet das Kontaktformular auf der PixelPult-Website.</span></div>
       <div class="hint"><b>Hinweis:</b> Läuft PixelPult Lite länger als 5 Stunden am Stück, zeigt die Wand unten rechts ein kleines PixelPult-Logo. Für Partys und Proben reicht das locker; ein Neustart des Programms setzt die Zeit zurück. Die Vollversion von PixelPult hat kein Logo.</div>
     </div>
   </div>
@@ -333,11 +367,14 @@ const DEF = {fx:0,pal:0,speed:1,bright:1,bpm:128,anchor:Date.now(),xfade:0.5,bla
   ccOn:false,ccR:1,ccG:1,ccB:1,ccGamma:1,ccBlack:0,ccSat:1,introDone:false,
   txt:'',txtOn:false,txtPos:'b',txtCol:'#ffffff',txtSize:0.22,txtSpeed:1,txtScroll:false,txtBg:false,
   logo:'',logoOn:false,logoPos:'c',logoSize:0.5,logoPulse:false,
+  myPal:['#ff0080','#00c8ff','#ffd000'],favs:[null,null,null,null,null,null,null,null],
+  cdOn:false,cdEnd:0,cdMode:'min',cdMin:10,cdTime:'00:00',cdLabel:'',cdDone:'',cdCol:'#ffffff',cdFlash:true,
   progs:PROGS_DEF,prog:-1,progStep:0,progAt:0,progPalAt:0};
-const SAVE = ['fx','pal','speed','bright','bpm','xfade','resW','resH','panel','micId','micGain','micBeat','dropOn','autoBars','ccOn','ccR','ccG','ccB','ccGamma','ccBlack','ccSat','progs','introDone','auto','pfxKal','pfxMir','pfxPix','pfxTrail','pfxRgb','pfxZoom','pfxInv','txt','txtOn','txtPos','txtCol','txtSize','txtSpeed','txtScroll','txtBg','logo','logoOn','logoPos','logoSize','logoPulse'];
+const SAVE = ['fx','pal','speed','bright','bpm','xfade','resW','resH','panel','micId','micGain','micBeat','dropOn','autoBars','ccOn','ccR','ccG','ccB','ccGamma','ccBlack','ccSat','progs','introDone','auto','pfxKal','pfxMir','pfxPix','pfxTrail','pfxRgb','pfxZoom','pfxInv','txt','txtOn','txtPos','txtCol','txtSize','txtSpeed','txtScroll','txtBg','logo','logoOn','logoPos','logoSize','logoPulse','myPal','favs','cdOn','cdEnd','cdMode','cdMin','cdTime','cdLabel','cdDone','cdCol','cdFlash'];
 function load(){ try{ const j=JSON.parse(localStorage.getItem(LS)||'{}'); return Object.assign({},DEF,j,{anchor:Date.now()}); }catch(e){ return Object.assign({},DEF); } }
 const BC = new BroadcastChannel('pixelpult_lite');
 const $ = id => document.getElementById(id);
+const NPAL = PALS.length+1; /* 7 feste Farbwelten + „Eigene“ */
 
 /* ================= Ausgabe-Fenster ================= */
 if (IS_OUT){
@@ -359,7 +396,33 @@ else (function(){
 
   /* --- Effekte & Farben --- */
   const fxBtns=EFFECTS.map((n,i)=>{ const b=document.createElement('button'); b.className='fx'; b.innerHTML='<span>'+n+'</span>'+(i<9?'<span class="k">'+(i+1)+'</span>':''); b.onclick=()=>pickFx(i); $('fxGrid').appendChild(b); return b; });
+  const palName=i=>i===PALS.length?'Eigene':(PALS[i]||PALS[0]).n;
+  const palCols=i=>i===PALS.length?(Array.isArray(S.myPal)&&S.myPal.length>=2?S.myPal:['#888','#444']):(PALS[i]||PALS[0]).c;
   const palBtns=PALS.map((p,i)=>{ const b=document.createElement('button'); b.className='pal'; b.title=p.n; b.innerHTML='<span>'+p.n+'</span>'; b.style.background='linear-gradient(90deg,'+p.c.join(',')+')'; b.onclick=()=>set({pal:i}); $('palRow').appendChild(b); return b; });
+  { const b=document.createElement('button'); b.className='pal my'; b.title='Eigene Farbwelt – Farben unter Einstellungen → Bild (Doppelklick)'; b.innerHTML='<span>Eigene</span>'; b.onclick=()=>set({pal:PALS.length}); b.ondblclick=()=>openSet('pPfx'); $('palRow').appendChild(b); palBtns.push(b); }
+  /* --- Eigene Farbwelt --- */
+  function myRender(){ const box=$('myCols'), c=palCols(PALS.length);
+    if (box.children.length!==c.length){ box.innerHTML=''; c.forEach((x,i)=>{ const inp=document.createElement('input'); inp.type='color'; inp.setAttribute('aria-label','Farbe '+(i+1)); inp.oninput=e=>{ const m=S.myPal.slice(); m[i]=e.target.value; set({myPal:m}); }; box.appendChild(inp); }); }
+    [...box.children].forEach((inp,i)=>{ if (document.activeElement!==inp) inp.value=c[i]; }); $('myN').value=String(c.length);
+    palBtns[PALS.length].style.background='linear-gradient(90deg,'+c.concat([c[0]]).join(',')+')'; }
+  $('myN').onchange=e=>{ const n=+e.target.value, m=S.myPal.slice(0,n), d=['#ff0080','#00c8ff','#ffd000','#00ff60']; while (m.length<n) m.push(d[m.length]); set({myPal:m}); };
+  $('myUse').onclick=()=>set({pal:PALS.length});
+  /* --- Favoriten (8 Plätze: Effekt, Farbe, Effekt-Tempo, Post-Effekte) --- */
+  const FAVK=['fx','pal','speed','pfxKal','pfxMir','pfxPix','pfxTrail','pfxRgb','pfxZoom','pfxInv'];
+  const favList=()=>{ const f=Array.isArray(S.favs)?S.favs.slice(0,8):[]; while (f.length<8) f.push(null); return f; };
+  const favBtns=[0,1,2,3,4,5,6,7].map(i=>{ const b=document.createElement('button'); b.className='fav';
+    b.onclick=e=>{ if (e.shiftKey || !favList()[i]) favSave(i); else favGo(i); };
+    b.oncontextmenu=e=>{ e.preventDefault(); if (favList()[i] && confirm('Favorit F'+(i+1)+' löschen?')){ const f=favList(); f[i]=null; set({favs:f}); } };
+    $('favRow').appendChild(b); return b; });
+  function favSave(i){ const f=favList(), o={}; FAVK.forEach(k=>o[k]=S[k]); f[i]=o; set({favs:f}); const b=favBtns[i]; b.classList.remove('saved'); void b.offsetWidth; b.classList.add('saved'); }
+  function favGo(i){ const v=favList()[i]; if (!v) return; lastAuto=null; const o={test:0,prog:-1}; FAVK.forEach(k=>{ if (v[k]!==undefined) o[k]=v[k]; }); if (!(o.pal>=0&&o.pal<NPAL)) o.pal=0; set(o); }
+  const favMatch=v=>!!v && FAVK.every(k=>v[k]===undefined||v[k]===S[k]);
+  function favRender(){ const f=favList(); favBtns.forEach((b,i)=>{ const v=f[i];
+    const sig=v?JSON.stringify(v)+'|'+(v.pal===PALS.length?palCols(PALS.length).join():''):'';
+    if (b.dataset.sig!==sig){ b.dataset.sig=sig; b.classList.toggle('empty',!v);
+      b.innerHTML='<span class="k">F'+(i+1)+'</span><span class="n">'+(v?esc(EFFECTS[v.fx]||'?')+' · '+esc(palName(v.pal)):'leer – Klick speichert')+'</span>'+(v?'<span class="c" style="background:linear-gradient(90deg,'+palCols(v.pal).join(',')+')"></span>':'');
+      b.title=v?'Klick: abrufen · Shift+Klick: überschreiben · Rechtsklick: löschen':'Klick speichert den aktuellen Look (Effekt, Farbe, Tempo, Post-Effekte)'; }
+    b.classList.toggle('on',favMatch(v)); }); }
   function pickFx(i){ lastAuto=null; set({fx:(i+EFFECTS.length)%EFFECTS.length, test:0, prog:-1}); }
 
   /* --- Tempo --- */
@@ -379,7 +442,7 @@ else (function(){
   let progEd=0;
   const progList=()=>Array.isArray(S.progs)?S.progs:[], progClone=()=>JSON.parse(JSON.stringify(progList()));
   function progApply(i,k,bi){ const p=progList()[i]; if (!p) return; const st=p.steps[k]||{}, o={progStep:k,progAt:bi};
-    if (st.f>=0 && st.f<EFFECTS.length) o.fx=st.f; if (st.p===-2) o.pal=((S.pal|0)+1)%PALS.length; else if (st.p>=0 && st.p<PALS.length) o.pal=st.p; set(o); }
+    if (st.f>=0 && st.f<EFFECTS.length) o.fx=st.f; if (st.p===-2) o.pal=((S.pal|0)+1)%NPAL; else if (st.p>=0 && st.p<NPAL) o.pal=st.p; set(o); }
   function progStart(i){ const p=progList()[i]; if (!p||!(p.steps||[]).length) return; const b=curBeat(), b0=b-(((b%4)+4)%4); progEd=i; set({prog:i,auto:false,progPalAt:b0}); progApply(i,0,b0); progRender(); }
   function progStop(){ if (S.prog>=0) set({prog:-1}); progRender(); }
   function progNext(){ if (!(S.prog>=0)) return; const p=progList()[S.prog]; if (p) progApply(S.prog,((S.progStep|0)+1)%p.steps.length,curBeat()); }
@@ -387,7 +450,7 @@ else (function(){
     const b=curBeat(), at=S.progAt|0; if (b<at-1){ const b0=b-(((b%4)+4)%4); set({progAt:b0,progPalAt:b0}); return; }
     const k=Math.min(S.progStep|0,p.steps.length-1), len=Math.max(1,p.steps[k].b|0)*4;
     if (b-at>=len) progApply(S.prog,(k+1)%p.steps.length,b-at>=len*2?b-(((b%4)+4)%4):at+len);
-    const pe=(p.pe|0)*4, pa=S.progPalAt|0; if (pe>0 && b-pa>=pe) set({pal:((S.pal|0)+1)%PALS.length,progPalAt:b-pa>=pe*2?b:pa+pe}); },40);
+    const pe=(p.pe|0)*4, pa=S.progPalAt|0; if (pe>0 && b-pa>=pe) set({pal:((S.pal|0)+1)%NPAL,progPalAt:b-pa>=pe*2?b:pa+pe}); },40);
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   $('progPe').innerHTML='<option value="0">–</option>'+[1,2,4,8,16,32].map(n=>'<option value="'+n+'">'+n+'</option>').join('');
   function progRender(){
@@ -396,7 +459,7 @@ else (function(){
     const p=L[progEd]; $('progName').value=p?p.n:''; $('progPe').value=p?String(p.pe|0):'0';
     $('progNew').disabled=L.length>=8; $('progDel').disabled=!p; $('progAdd').disabled=!p; $('progGo').disabled=!p;
     const fxo='<option value="-1">– Effekt bleibt –</option>'+EFFECTS.map((n,i)=>'<option value="'+i+'">'+(i+1)+' · '+n+'</option>').join('');
-    const pao='<option value="-1">Farbe bleibt</option><option value="-2">nächste Farbe</option>'+PALS.map((x,i)=>'<option value="'+i+'">'+x.n+'</option>').join('');
+    const pao='<option value="-1">Farbe bleibt</option><option value="-2">nächste Farbe</option>'+PALS.map((x,i)=>'<option value="'+i+'">'+x.n+'</option>').join('')+'<option value="'+PALS.length+'">Eigene</option>';
     const bo=[1,2,4,8,16,32].map(n=>'<option value="'+n+'">'+n+' Takt'+(n>1?'e':'')+'</option>').join('');
     const box=$('progSteps'); box.innerHTML='';
     (p?p.steps:[]).forEach((st,k)=>{ const r=document.createElement('div'); r.className='pst'; r.dataset.k=k;
@@ -478,6 +541,23 @@ else (function(){
   $('resPre').onchange=e=>{ const m=/(\d+)x(\d+)/.exec(e.target.value); if (m) set({resW:+m[1],resH:+m[2]}); e.target.value=''; };
   $('panel').onchange=e=>{ const v=clamp(+e.target.value||64,8,512); set({panel:v,panelH:v}); };
 
+  /* --- Countdown --- */
+  function cdTarget(){ if (S.cdMode==='time'){ const m=/^(\d{1,2}):(\d{2})/.exec(S.cdTime||''); if (!m) return 0; const d=new Date(); d.setHours(+m[1],+m[2],0,0); if (d.getTime()<=Date.now()+1000) d.setDate(d.getDate()+1); return d.getTime(); }
+    return Date.now()+clamp(+S.cdMin||10,1,600)*60000; }
+  function cdToggle(){ if (S.cdOn) set({cdOn:false}); else { const t=cdTarget(); if (t) set({cdOn:true,cdEnd:t}); else openSet('pText'); } }
+  let cdFired=0;
+  setInterval(()=>{ if (!S.cdOn){ cdFired=0; return; } const left=S.cdEnd-Date.now();
+    if (left<=0 && cdFired!==S.cdEnd){ cdFired=S.cdEnd; if (S.cdFlash && left>-3000) set({flashUntil:Date.now()+300}); }
+    if (left<=0 && (left<-60000 || !(S.cdDone||'').trim())) set({cdOn:false}); },100);
+  const fmtLeft=ms=>{ const s=Math.max(0,Math.ceil(ms/1000)), h=Math.floor(s/3600), m=Math.floor(s/60)%60, x=s%60, p=n=>String(n).padStart(2,'0'); return (h?h+':'+p(m):m)+':'+p(x); };
+  function cdLive(){ const on=!!S.cdOn, left=S.cdEnd-Date.now(); $('cdGo').innerHTML=on?'&#9632; Stoppen':'&#9654; Starten'; $('cdGo').classList.toggle('on',on); $('cdBtn').classList.toggle('on',on);
+    $('cdStat').textContent=!on?'Kein Countdown aktiv.':left>0?'Läuft – noch '+fmtLeft(left)+' (Ende '+new Date(S.cdEnd).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr)':'Abgelaufen – Text bei 0 wird gezeigt.'; }
+  setInterval(cdLive,250);
+  $('cdGo').onclick=cdToggle; $('cdBtn').onclick=cdToggle;
+  $('cdMode').onchange=e=>set({cdMode:e.target.value,cdOn:false}); $('cdMin').onchange=e=>set({cdMin:clamp(+e.target.value||10,1,600)}); $('cdTime').onchange=e=>set({cdTime:e.target.value});
+  $('cdLabel').oninput=e=>set({cdLabel:e.target.value}); $('cdDone').oninput=e=>set({cdDone:e.target.value}); $('cdCol').oninput=e=>set({cdCol:e.target.value}); $('cdFlash').onchange=e=>set({cdFlash:e.target.checked});
+  $('licBtn').onclick=()=>{ const u='https://vidiverse.github.io/pixelpult/#kontakt'; if (APP&&APP.openRelease) APP.openRelease(u); else window.open(u,'_blank','noopener'); };
+
   /* --- Knöpfe & Tasten --- */
   $('tapBtn').onclick=tap; $('syncBtn').onclick=sync; $('bpmDn').onclick=()=>bpmBy(-1); $('bpmUp').onclick=()=>bpmBy(1);
   $('blackBtn').onclick=()=>set({blackout:!S.blackout}); $('autoBtn').onclick=()=>set({auto:!S.auto,prog:S.auto?S.prog:-1});
@@ -499,13 +579,16 @@ else (function(){
   document.addEventListener('keydown',e=>{
     if (e.key==='Escape' && setOpen()){ closeSet(); e.preventDefault(); return; }
     if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.repeat && /^F[1-8]$/.test(e.key)){ e.preventDefault(); return; }
     const k=e.key;
     if (k==='e'||k==='E'){ setOpen()?closeSet():openSet(); e.preventDefault(); return; }
-    if (k>='1'&&k<='9'){ pickFx(+k-1); }
+    if (/^F[1-8]$/.test(k)){ const i=+k.slice(1)-1; if (e.shiftKey) favSave(i); else favGo(i); }
+    else if (k>='1'&&k<='9'){ pickFx(+k-1); }
     else if (k==='ArrowRight') pickFx(S.fx+1); else if (k==='ArrowLeft') pickFx(S.fx-1);
     else if (k===' '){ e.preventDefault(); tap(); } else if (k==='y'||k==='Y') sync();
     else if (k==='+') bpmBy(1); else if (k==='-') bpmBy(-1);
-    else if (k==='c'||k==='C') set({pal:(S.pal+1)%PALS.length});
+    else if (k==='c'||k==='C') set({pal:(S.pal+1)%NPAL});
+    else if (k==='k'||k==='K') cdToggle();
     else if (k==='b'||k==='B') set({blackout:!S.blackout});
     else if (k==='a'||k==='A') set({auto:!S.auto,prog:S.auto?S.prog:-1});
     else if (k==='f'||k==='F') set({flashUntil:Date.now()+300});
@@ -537,6 +620,9 @@ else (function(){
     $('micOn').checked=!!S.micOn; $('micBeat').checked=!!S.micBeat; $('dropOn').checked=!!S.dropOn;
     $('bpmV').textContent=String(S.bpm).replace('.',','); $('test').value=String(S.test|0);
     if (document.activeElement!==$('resW')) $('resW').value=S.resW; if (document.activeElement!==$('resH')) $('resH').value=S.resH; if (document.activeElement!==$('panel')) $('panel').value=S.panel;
+    myRender(); favRender();
+    $('cdMode').value=S.cdMode; $('cdMin').style.display=S.cdMode==='time'?'none':''; $('cdTime').style.display=S.cdMode==='time'?'':'none';
+    for (const k of ['cdMin','cdTime','cdLabel','cdDone']){ const el=$(k); if (document.activeElement!==el) el.value=S[k]; } $('cdCol').value=S.cdCol; $('cdFlash').checked=!!S.cdFlash; $('cdBtn').classList.toggle('on',!!S.cdOn);
     $('resInfo').textContent=S.resW+' × '+S.resH+' Pixel'; $('outBtn').textContent=(outOpen||Date.now()-outSeen<2500)?'Wand-Fenster schließen':'Auf die Wand';
   }
 
@@ -564,7 +650,7 @@ else (function(){
     $('outBtn').classList.toggle('primary',!(outOpen||ok)); $('liveTag').textContent=ok?'LIVE':'VORSCHAU'; $('liveTag').classList.toggle('live',ok);
     $('micStat').textContent=S.micOn?(MIC.AU.err?'Eingang: Fehler':'Eingang an'+(S.micBeat?' · Takt aus dem Ton':'')):'Eingang aus'; $('micStat').className='stat '+(S.micOn?(MIC.AU.err?'bad':'ok'):''); },500);
   /* --- Update-Hinweis: neueste Version auf GitHub prüfen (nur lesen, nichts wird geladen) --- */
-  const VER='1.4.0', REL='https://github.com/VIDIVERSE/pixelpult/releases/latest';
+  const VER='1.5.0', REL='https://github.com/VIDIVERSE/pixelpult/releases/latest';
   const vnum=v=>String(v||'').replace(/^v/i,'').split('.').map(x=>parseInt(x,10)||0);
   const newer=(a,b)=>{ const x=vnum(a), y=vnum(b); for (let i=0;i<3;i++){ if ((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; };
   async function checkUpd(){ try{ const r=await fetch('https://api.github.com/repos/VIDIVERSE/pixelpult/releases/latest',{headers:{Accept:'application/vnd.github+json'}}); if (!r.ok) return;

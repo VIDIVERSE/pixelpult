@@ -514,7 +514,8 @@ function makeEngine(out){
   function frame(S,au){
     const now=performance.now(), dt=Math.min(0.1,(now-last)/1000); last=now;
     size(S.resW,S.resH);
-    if (lp!==S.pal){ lut=buildLUT((PALS[S.pal]||PALS[0]).c); lp=S.pal; }
+    const my=Array.isArray(S.myPal)&&S.myPal.length>=2?S.myPal:null, pk=S.pal+(S.pal===PALS.length&&my?':'+my.join(','):'');
+    if (lp!==pk){ lut=buildLUT(S.pal===PALS.length&&my?my.concat([my[0]]):(PALS[S.pal]||PALS[0]).c); lp=pk; }
     tt+=dt*S.speed;
     const ms=Date.now(), bt=(ms-S.anchor)/(60000/S.bpm), ph=fr(bt);
     const E={dt, t:tt, pulse:Math.pow(1-ph,3), bi:Math.floor(bt), S, au};
@@ -552,6 +553,7 @@ function makeEngine(out){
         o.save(); o.globalAlpha=1; o.imageSmoothingEnabled=true; o.drawImage(im,Math.round(x),Math.round(y),Math.round(w),Math.round(h)); o.restore();
       }
     }
+    if (S.cdOn && S.cdEnd) drawCountdown(S,E);
     const t=(S.txt||'').trim();
     if (S.txtOn && t){
       const fs=Math.max(7,Math.round(H*(S.txtSize||0.22)));
@@ -565,6 +567,23 @@ function makeEngine(out){
         for (let x=((W-off)%span+span)%span-span; x<W; x+=span) o.fillText(t,Math.round(x),yc); }
       o.restore();
     }
+  }
+  /* Countdown: große Restzeit in der Mitte, bei 0 der Schlusstext */
+  function drawCountdown(S,E){
+    const left=S.cdEnd-Date.now(); let t, sub='';
+    if (left>0){ const sec=Math.ceil(left/1000), h=Math.floor(sec/3600), m=Math.floor(sec/60)%60, s2=sec%60, p2=n=>String(n).padStart(2,'0');
+      t=h>0?h+':'+p2(m)+':'+p2(s2):(m>0||sec>=60?m+':'+p2(s2):String(sec)); sub=(S.cdLabel||'').trim(); }
+    else { t=(S.cdDone||'').trim(); if (!t || left<-60000) return; }
+    o.save(); o.globalAlpha=1; o.textAlign='center'; o.textBaseline='middle';
+    const big=left>0, last10=big&&left<=10000, k=last10?1+0.12*E.pulse:1;
+    let fs=Math.round(H*(big?(sub?0.42:0.5):0.3)*k); const fam=(w)=>w+' '+fs+'px "Segoe UI",system-ui,sans-serif';
+    o.font=fam(big?'800':'800'); let tw=o.measureText(t).width; if (tw>W*0.92){ fs=Math.max(7,Math.floor(fs*W*0.92/tw)); o.font=fam('800'); }
+    const sfs=Math.max(7,Math.round(H*0.11)), yc=sub?H*0.56:H/2;
+    o.shadowColor='rgba(0,0,0,0.85)'; o.shadowBlur=Math.max(2,fs*0.12);
+    o.fillStyle=S.cdCol||'#ffffff'; o.fillText(t,W/2,yc);
+    if (sub){ o.font='700 '+sfs+'px "Segoe UI",system-ui,sans-serif'; let sw=o.measureText(sub).width; if (sw>W*0.92){ o.font='700 '+Math.max(6,Math.floor(sfs*W*0.92/sw))+'px "Segoe UI",system-ui,sans-serif'; }
+      o.fillText(sub,W/2,yc-fs*0.5-sfs*0.75); }
+    o.restore();
   }
   /* Lite-Hinweis: nach 5 Stunden am Stück kleines PixelPult-Logo unten rechts */
   function drawWM(){
