@@ -648,7 +648,7 @@ else (function(){
     $('outBtn').classList.toggle('primary',!(outOpen||ok)); $('liveTag').textContent=ok?'LIVE':'VORSCHAU'; $('liveTag').classList.toggle('live',ok);
     $('micStat').textContent=S.micOn?(MIC.AU.err?'Eingang: Fehler':'Eingang an'+(S.micBeat?' · Takt aus dem Ton':'')):'Eingang aus'; $('micStat').className='stat '+(S.micOn?(MIC.AU.err?'bad':'ok'):''); },500);
   /* --- Update-Hinweis: neueste Version auf GitHub prüfen (nur lesen, nichts wird geladen) --- */
-  const VER='1.5.0', REL='https://github.com/VIDIVERSE/pixelpult/releases/latest';
+  const VER='1.5.1', REL='https://github.com/VIDIVERSE/pixelpult/releases/latest';
   const vnum=v=>String(v||'').replace(/^v/i,'').split('.').map(x=>parseInt(x,10)||0);
   const newer=(a,b)=>{ const x=vnum(a), y=vnum(b); for (let i=0;i<3;i++){ if ((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; };
   async function checkUpd(){ try{ const r=await fetch('https://api.github.com/repos/VIDIVERSE/pixelpult/releases/latest',{headers:{Accept:'application/vnd.github+json'}}); if (!r.ok) return;
