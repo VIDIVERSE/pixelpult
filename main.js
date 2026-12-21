@@ -41,6 +41,6 @@ ipcMain.handle('openOutput', () => openOutput());
 ipcMain.handle('closeOutput', () => closeOutput());
 ipcMain.handle('displays', () => screen.getAllDisplays().length);
 ipcMain.handle('version', () => app.getVersion());
-/* Nur Seiten dieses Projekts auf GitHub im Browser öffnen (Update-Hinweis, Kontaktformular) */
-ipcMain.handle('openRelease', (e, url) => { if (typeof url === 'string' && (/^https:\/\/github\.com\/VIDIVERSE\/pixelpult(\/|$)/.test(url) || /^https:\/\/vidiverse\.github\.io\/pixelpult(\/|$)/.test(url))) shell.openExternal(url); });
+/* Nur Seiten dieses Projekts auf GitHub im Browser öffnen (Update-Hinweis) */
+ipcMain.handle('openRelease', (e, url) => { if (typeof url === 'string' && /^https:\/\/github\.com\/VIDIVERSE\/pixelpult(\/|$)/.test(url)) shell.openExternal(url); });
 app.on('window-all-closed', () => app.quit());

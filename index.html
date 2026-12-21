@@ -342,7 +342,6 @@ body.set #scrim{opacity:1;pointer-events:auto}body.set #drawer{transform:none}
       </div>
       <div class="hint">Auf dem Wand-Bildschirm schaltet ein Doppelklick zwischen Fenster und Vollbild um.</div>
       <div class="hint">PixelPult Lite ist die freie Version von PixelPult – kostenlos für private und nicht-kommerzielle Nutzung (PolyForm Noncommercial, siehe LICENSE).</div>
-      <div class="row"><button id="licBtn" class="btn sm">Kommerzielle Lizenz anfragen</button><span class="hint">Öffnet das Kontaktformular auf der PixelPult-Website.</span></div>
       <div class="hint"><b>Hinweis:</b> Läuft PixelPult Lite länger als 5 Stunden am Stück, zeigt die Wand unten rechts ein kleines PixelPult-Logo. Für Partys und Proben reicht das locker; ein Neustart des Programms setzt die Zeit zurück. Die Vollversion von PixelPult hat kein Logo.</div>
     </div>
   </div>
@@ -556,7 +555,6 @@ else (function(){
   $('cdGo').onclick=cdToggle; $('cdBtn').onclick=cdToggle;
   $('cdMode').onchange=e=>set({cdMode:e.target.value,cdOn:false}); $('cdMin').onchange=e=>set({cdMin:clamp(+e.target.value||10,1,600)}); $('cdTime').onchange=e=>set({cdTime:e.target.value});
   $('cdLabel').oninput=e=>set({cdLabel:e.target.value}); $('cdDone').oninput=e=>set({cdDone:e.target.value}); $('cdCol').oninput=e=>set({cdCol:e.target.value}); $('cdFlash').onchange=e=>set({cdFlash:e.target.checked});
-  $('licBtn').onclick=()=>{ const u='https://vidiverse.github.io/pixelpult/#kontakt'; if (APP&&APP.openRelease) APP.openRelease(u); else window.open(u,'_blank','noopener'); };
 
   /* --- Knöpfe & Tasten --- */
   $('tapBtn').onclick=tap; $('syncBtn').onclick=sync; $('bpmDn').onclick=()=>bpmBy(-1); $('bpmUp').onclick=()=>bpmBy(1);

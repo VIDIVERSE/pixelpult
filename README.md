@@ -63,14 +63,14 @@ Der Aufbau ist bewusst einfach: `engine.js` enthält Effekte, Post-Effekte, Farb
 
 Läuft PixelPult Lite **länger als 5 Stunden am Stück**, zeigt die Wand unten rechts ein kleines PixelPult-Logo. Für Partys, Proben und Vereinsfeste reicht das locker – und ein Neustart des Programms setzt die Zeit zurück. Im Pult steht dann oben „Logo auf der Wand“, damit du weißt, woher es kommt. Die Vollversion von PixelPult zeigt kein Logo.
 
-## Lizenz – privat frei, kommerziell bitte melden
+## Lizenz – frei für private und gemeinnützige Nutzung
 
 PixelPult Lite steht unter der **[PolyForm Noncommercial License 1.0.0](LICENSE)**.
 
 - ✅ **Erlaubt**: private Nutzung, Hobby, Ausprobieren, Lernen, Verändern – und Nutzung durch gemeinnützige Organisationen (z. B. Vereine, Schulen)
-- ❌ **Nicht erlaubt ohne eigene Lizenz**: kommerzielle Nutzung – z. B. bezahlte Veranstaltungen, Verleih/Vermietung, Einsatz in einer Firma oder als Teil eines kommerziellen Produkts
+- ❌ **Nicht erlaubt**: kommerzielle Nutzung – z. B. bezahlte Veranstaltungen, Verleih/Vermietung, Einsatz in einer Firma oder als Teil eines kommerziellen Produkts
 
-**Du willst PixelPult kommerziell nutzen?** Dann melde dich bei mir – über ein [Issue in diesem Repo](../../issues/new). Es gibt auch die Vollversion von PixelPult mit Fernsteuerung, Stream-Deck- und MIDI-Unterstützung, Lichtpult-Anbindung und vielem mehr.
+Kommerzielle Lizenzen werden im Moment nicht angeboten.
 
 ---
 
@@ -80,6 +80,6 @@ PixelPult Lite steht unter der **[PolyForm Noncommercial License 1.0.0](LICENSE)
 
 After 5 hours of continuous use, a small PixelPult logo appears in the bottom-right corner of the wall; restarting the app resets the timer.
 
-Licensed under the **PolyForm Noncommercial License 1.0.0** – free for personal and other noncommercial use. For commercial use, please get in touch via an [issue](../../issues/new).
+Licensed under the **PolyForm Noncommercial License 1.0.0** – free for personal and other noncommercial use. Commercial licenses are not available at the moment.
 
 © 2026 Jonathan Reinhardt
